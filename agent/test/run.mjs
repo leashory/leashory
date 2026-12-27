@@ -67,7 +67,7 @@ urlP = `http://127.0.0.1:${proxy.address().port}`;
 const net = (u) => ({ ...C.network(u), factory: C.factory }),
   open = (o = {}) => Leash.open({ network: net(), vault: C.vault, key: agent.privateKey, ...o });
 try {
-  await no(Leash.open({ vault: C.vault, key: agent.privateKey }), 'Setup');
+  await no(open({ network: { ...net(), factory: null } }), 'Setup');
   const exp = (await C.now()) + 10 * 86400,
     T = (asset, a, b, c, who = agent.address) => ({
       agent: who,
@@ -289,7 +289,7 @@ try {
     assert.ok(p.paid);
     assert.ok(run(['status', p.tx]).o.includes('"paid"'));
     const { LEASHORY_FACTORY, ...m } = env;
-    assert.ok(run(['limits'], m).o.includes('not on Robinhood Chain yet'));
+    assert.ok(run(['limits'], m).o.includes('not Robinhood Chain'));
   });
   // MCP with the official client
   const m = new Client({ name: 'test', version: '1' }),

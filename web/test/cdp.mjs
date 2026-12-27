@@ -26,6 +26,7 @@ export async function browser({
       BIN,
       [
         '--headless=new',
+        ...(process.env.CI ? ['--no-sandbox'] : []),
         '--remote-debugging-port=0',
         '--user-data-dir=' + dir,
         '--no-first-run',

@@ -1,4 +1,4 @@
-// `factory` and `block` stay null until the contracts are on the chain. Nothing here can pay before that.
+// Where the contracts are. A network without a `factory` can't be used.
 export const NETWORKS = {
   mainnet: {
     chainId: 4663,

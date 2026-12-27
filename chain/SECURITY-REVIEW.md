@@ -84,7 +84,8 @@ The fixes have been tested, but not reviewed again.
 - 22 steps with ETH and USDG, six of them refusals, all as expected. The vault was empty at the end.
 - The finished site passed its 23 checks on the copy, with the guard and the ERC-8004 list, and the agent package paid once and was refused three times.
 
-## Still to do before mainnet
+## After mainnet
 
-- Decide whether to go live without an outside audit. The deposit limits (0.1 ETH, 500 USDG) stay for that reason.
-- Try the app with a real wallet such as MetaMask.
+- The contracts went live on 27 December 2026 without an outside audit. The deposit limits (0.1 ETH, 500 USDG) stay for that reason.
+- The app was tried with MetaMask and real ETH, and an AI agent paid from a vault through the MCP server.
+- Still open: an outside audit, and a round with other wallets.

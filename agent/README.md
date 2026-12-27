@@ -2,7 +2,7 @@
 
 Lets an AI agent pay from a [Leashory](../web) vault. The owner of the vault sets a leash: which addresses the agent may pay, how much at a time, a day and in total, and until when. The contract enforces it. This package only asks and pays.
 
-**State:** not audited, not published on npm, and the contracts are not on Robinhood Chain yet. Until then it works on a test chain only.
+**State:** the contracts are live on Robinhood Chain and not audited. The package is not on npm yet, so it runs from this folder. Start with a small leash.
 
 ## Set it up
 

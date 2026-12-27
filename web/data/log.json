@@ -1,6 +1,11 @@
 {
   "status": [
     ["Contracts", "Live", "On Robinhood Chain since 27 December 2026, source code verified. Not audited"],
+    [
+      "Source code",
+      "Open",
+      "Contracts, tests, website and agent package are on GitHub under the MIT license"
+    ],
     ["Demo", "Works", "The full app with made-up money, in your browser"],
     ["App with real money", "Open", "At most 0.1 ETH and 500 USDG in each vault"],
     ["Agent package, MCP server, command line", "Written and tested", "Not published yet"],
@@ -23,10 +28,6 @@
     ["Outside audit", "None", "Nothing is booked either"]
   ],
   "plan": [
-    [
-      "Open source.",
-      "Publish the contracts, this website and the agent package in one place, with a way to report problems."
-    ],
     ["Try common wallets.", "Rabby and a phone wallet, each with a full round. MetaMask is done."],
     ["Publish the package.", "On npm, so that connecting an agent takes one line."],
     ["Outside audit.", "Before anyone thinks about higher limits. Those need new contracts."]
@@ -37,6 +38,7 @@
       "id": "live",
       "title": "Live on Robinhood Chain",
       "items": [
+        "The source code of the contracts, the tests, the website and the agent package is on GitHub, under the MIT license.",
         "The key store and the vault factory are on Robinhood Chain, and their source code is verified on Sourcify.",
         "Every step was tried there with 0.0003 ETH and 1 USDG: 22 transactions, six of them refusals. The money came back.",
         "MetaMask was tried on this website with a little real ETH, from a new key to taking the money out.",
