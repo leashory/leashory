@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Leashory vault</title><meta name="description" content="Give an AI agent a budget, a list of places it may pay, and an end date."><meta name="theme-color" content="#E8ECEF">
+<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon.png"><link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<a class="skip" href="#panel">Skip to the vault</a>
+<header><a class="brand" href="/" aria-label="Leashory home"><img src="/img/logo.webp" alt="" width="46" height="35">Leashory</a><div id="who"></div></header>
+<main>
+  <section class="sky" id="sky" aria-label="Your agent on its leash"><canvas id="gl" role="img" aria-label="A chrome falcon tied to a gloved hand by a red cord"></canvas><div id="out"></div><button id="freeze" type="button" hidden></button></section>
+  <section class="panel" id="panel" tabindex="-1" aria-label="Vault"><nav id="tabs" aria-label="Vault sections"></nav><div id="notes"></div><div id="view"></div><p class="more"><a href="/docs">How it works</a><a href="/proof">Tests and risks</a></p></section>
+</main>
+<dialog id="sheet" aria-labelledby="sheet-t"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p class="nojs">The vault needs JavaScript: your key is made and used inside this page.</p></noscript>
+<script type="module" src="/js/app.js"></script>
+</body>
+</html>

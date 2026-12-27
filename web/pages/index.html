@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leashory. Let it hunt, hold the leash.</title>
+<meta name="description" content="Give your AI agent a budget, a list of places it may pay, and an end date.">
+<meta property="og:title" content="Leashory. Let it hunt, hold the leash."><meta property="og:description" content="Give your AI agent a budget, a list of places it may pay, and an end date.">
+<meta name="theme-color" content="#E8ECEF">{{share:index}}
+<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon.png">
+<link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+<a class="skip" href="#far">Skip to content</a>
+<div class="sky" aria-hidden="true"></div>
+<canvas id="gl" aria-hidden="true"></canvas>
+<header class="rail">
+  <a href="#top" class="mark" aria-label="Leashory, back to top"><img src="/img/logo.webp" alt="" width="62" height="47"></a>
+  <nav aria-label="Main"><a class="in" href="#far">Limits</a><a class="in" href="#cord">Keys</a><a class="in" href="#back">Freeze</a><a href="/app">App</a><a href="/docs">Docs</a><a href="/proof">Proof</a></nav>
+  <div class="soc"><a id="sx" aria-label="X, coming soon" aria-disabled="true" role="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.6l-5.2-6.8L4.7 21H1.4l7.7-8.8L1 3h6.8l4.7 6.2L17.8 3zm-1.2 16h1.8L6.9 4.9H4.900z"/></svg><small>Soon</small></a><a id="st" aria-label="Telegram, coming soon" aria-disabled="true" role="link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.1 18.700 19.600c-.2 1.100-.9 1.300-1.800.8l-4.900-3.600-2.400 2.300c-.3.3-.5.5-1 .5l.4-5 9.100-8.200c.4-.4-.1-.6-.6-.2L6.200 13.300l-4.900-1.500c-1-.3-1-1 .2-1.500L20.500 2.900c.9-.3 1.700.2 1.400 1.200z"/></svg><small>Soon</small></a></div>
+</header>
+<div class="top"><b>Leashory</b><a href="/app?demo">Try the demo</a></div>
+<main>
+<section class="hero" id="top">
+  <h1>Let it hunt.<br>Hold the leash.</h1>
+  <p>Give your AI agent a budget, a list of places it may pay, and an end date.</p>
+  <div class="act"><a class="btn" href="/app?demo">Set a leash</a><a href="#cord" class="lnk">See the two keys</a></div>
+  <div class="side"><dl class="coin"><div><dt>Ticker</dt><dd id="tk">Coming soon</dd></div><div><dt>CA</dt><dd id="ca">Coming soon</dd></div></dl>
+  <div class="card"><label for="len">Leash length</label><input id="len" type="range" min="0" max="100" value="62">
+    <dl><div><dt>Per payment</dt><dd id="c0"></dd></div><div><dt>Per day</dt><dd id="c1"></dd></div><div><dt>Ends</dt><dd>In 7 days</dd></div></dl></div></div>
+</section>
+<section class="far" id="far">
+  <h2>Choose<br>how far.</h2>
+  <div class="tabs" role="group" aria-label="Which limit to show">
+    <button data-r="0" aria-pressed="true">Per payment</button><button data-r="1" aria-pressed="false">Per day</button><button data-r="2" aria-pressed="false">Lifetime</button></div>
+  <p id="ft" role="status"></p>
+</section>
+<section class="cord" id="cord">
+  <h2>Two hands on the cord.</h2>
+  <div class="hands">
+    <button aria-pressed="false" id="h0"><b>Wallet key</b><span>The signature your wallet already makes.</span></button>
+    <p id="hs" role="status">Close the clasp: sign with both keys.</p>
+    <button aria-pressed="false" id="h1"><b>Quantum-safe key</b><span>A second signature, <span class="nb">ML-DSA,</span> kept on your device.</span></button>
+  </div>
+</section>
+<section class="back" id="back">
+  <div><h2>Call it<br>back.</h2><p>One key stops all spending. Letting it fly again takes both keys.</p>
+  <button class="btn" id="fz" aria-pressed="false">Freeze</button><p id="fs" role="status">The agent is out.</p></div>
+</section>
+<section class="proof" id="proof">
+  <h2>Check it yourself.</h2>
+  <table><tbody>
+   <tr><th scope="row">Contracts</th><td>{{contracts-short}}</td></tr>
+   <tr><th scope="row">Tests</th><td>{{tests-short}} <a href="/proof#tests">See them</a></td></tr>
+   <tr><th scope="row">Source code</th><td>Every contract file, with its fingerprint. <a href="/proof#source">Read it</a></td></tr>
+   <tr><th scope="row">Known risks</th><td>Not audited. Lose a key without a backup and funds can be locked. <a href="/proof#risks">All of them</a></td></tr>
+  </tbody></table>
+  <footer><span>Leashory is an independent project, not affiliated with Robinhood. The contracts have had no outside audit.</span><nav aria-label="Footer"><a href="/app">App</a><a href="/docs">Docs</a><a href="/docs/agents">For agents</a><a href="/proof">Proof</a><a href="/docs/security">Security</a><a href="/docs/status">Status</a><a href="#top">Back to top</a></nav></footer>
+</section>
+</main>
+<script type="module" src="/js/home.js"></script>
+</body></html>

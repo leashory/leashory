@@ -1,0 +1,404 @@
+{
+  "date": "2026-12-26",
+  "compiler": "solc 0.8.28, optimizer 200 runs, EVM shanghai",
+  "files": [
+    {
+      "file": "test/vault.test.js",
+      "tests": [
+        {
+          "group": "Leashory vault",
+          "title": "random run: 400 steps against a simple model"
+        },
+        {
+          "group": "Leashory vault",
+          "title": "gas"
+        },
+        {
+          "group": "Leashory vault open and deposit",
+          "title": "opens only with a working key, for the caller only"
+        },
+        {
+          "group": "Leashory vault open and deposit",
+          "title": "rejects a factory without real contracts behind it"
+        },
+        {
+          "group": "Leashory vault open and deposit",
+          "title": "keeps the deposit limits: 0.1 ETH and 500 USDG"
+        },
+        {
+          "group": "Leashory vault open and deposit",
+          "title": "forced ETH can't lock anything"
+        },
+        {
+          "group": "Leashory vault a rogue agent",
+          "title": "pays inside the leash, ETH and USDG"
+        },
+        {
+          "group": "Leashory vault a rogue agent",
+          "title": "can't break the limit per payment, per day or in total"
+        },
+        {
+          "group": "Leashory vault a rogue agent",
+          "title": "the day is the UTC day: exact at the border"
+        },
+        {
+          "group": "Leashory vault a rogue agent",
+          "title": "can't pay itself, a stranger, or after the end"
+        },
+        {
+          "group": "Leashory vault a rogue agent",
+          "title": "can't use another agent's leash or one that does not exist"
+        },
+        {
+          "group": "Leashory vault a rogue agent",
+          "title": "can't touch anything else"
+        },
+        {
+          "group": "Leashory vault a rogue agent",
+          "title": "re-entering with a partner shop stays inside the limits"
+        },
+        {
+          "group": "Leashory vault a rogue agent",
+          "title": "a recipient that refuses costs no allowance; a huge answer does no harm"
+        },
+        {
+          "group": "Leashory vault a rogue agent",
+          "title": "paused USDG or an empty vault: clear refusal, no allowance lost"
+        },
+        {
+          "group": "Leashory vault a rogue agent",
+          "title": "check() says the same as pay()"
+        },
+        {
+          "group": "Leashory vault one key: only less power",
+          "title": "shorten lowers, never raises"
+        },
+        {
+          "group": "Leashory vault one key: only less power",
+          "title": "removes a recipient, revokes for good"
+        },
+        {
+          "group": "Leashory vault one key: only less power",
+          "title": "either key alone freezes; only both unfreeze"
+        },
+        {
+          "group": "Leashory vault one key: only less power",
+          "title": "stolen wallet key alone moves nothing and gives nothing"
+        },
+        {
+          "group": "Leashory vault signatures",
+          "title": "are bound to action, arguments, nonce, vault and time"
+        },
+        {
+          "group": "Leashory vault signatures",
+          "title": "digest() matches the written format"
+        },
+        {
+          "group": "Leashory vault setting a leash",
+          "title": "refuses bad terms"
+        },
+        {
+          "group": "Leashory vault setting a leash",
+          "title": "lengthening needs both keys and keeps what was spent"
+        },
+        {
+          "group": "Leashory vault withdraw",
+          "title": "works while frozen, any token, refuses senseless targets and lying tokens"
+        },
+        {
+          "group": "Leashory vault the guard",
+          "title": "is set with both keys, freezes, and can do nothing else"
+        },
+        {
+          "group": "Leashory vault the guard",
+          "title": "does not follow the vault to a new owner"
+        },
+        {
+          "group": "Leashory vault changing keys",
+          "title": "new ML-DSA key: both old keys and the new one"
+        },
+        {
+          "group": "Leashory vault changing keys",
+          "title": "new wallet: offered with both keys, accepted by the new one"
+        },
+        {
+          "group": "Leashory vault changing keys",
+          "title": "a moved vault comes back frozen, and old signatures stop working"
+        },
+        {
+          "group": "Leashory vault changing keys",
+          "title": "an offer runs out after 7 days, to the second"
+        },
+        {
+          "group": "Leashory vault changing keys",
+          "title": "a new key or a new backup ends an offer"
+        },
+        {
+          "group": "Leashory vault changing keys",
+          "title": "a stolen ML-DSA key can't keep blocking the owner"
+        },
+        {
+          "group": "Leashory vault changing keys",
+          "title": "an offer can be taken back"
+        },
+        {
+          "group": "Leashory vault recovery",
+          "title": "takes over after 14 days, not a second earlier, and comes back frozen"
+        },
+        {
+          "group": "Leashory vault recovery",
+          "title": "either key cancels it; the new key must work"
+        },
+        {
+          "group": "Leashory vault recovery",
+          "title": "a key change, a new owner or a new backup stops it"
+        },
+        {
+          "group": "Leashory vault recovery",
+          "title": "a new backup can't finish what the old one started"
+        },
+        {
+          "group": "Leashory vault recovery",
+          "title": "keeps roles apart"
+        },
+        {
+          "group": "Leashory vault recovery",
+          "title": "an agent key can never become owner or backup"
+        }
+      ]
+    },
+    {
+      "file": "test/mldsa.test.js",
+      "tests": [
+        {
+          "group": "MLDSA44 verifier",
+          "title": "matches the JS reference stage by stage and accepts a valid signature"
+        },
+        {
+          "group": "MLDSA44 verifier",
+          "title": "gas for one verification"
+        },
+        {
+          "group": "MLDSA44 verifier",
+          "title": "rejects tampered signature, message and key; accepts several random vectors"
+        },
+        {
+          "group": "MLDSA44 verifier",
+          "title": "refuses to verify against accounts that hold no key data"
+        }
+      ]
+    },
+    {
+      "file": "test/acvp.test.js",
+      "tests": [
+        {
+          "group": "NIST ACVP ML-DSA-44 sigVer vectors vs the on-chain verifier",
+          "title": "unregistered path: every ML-DSA-44 vector gives the expected result"
+        },
+        {
+          "group": "NIST ACVP ML-DSA-44 sigVer vectors vs the on-chain verifier",
+          "title": "registered path: the same vectors (key registered on-chain first)"
+        }
+      ]
+    },
+    {
+      "file": "test/model.test.js",
+      "tests": [
+        {
+          "group": "Demo model",
+          "title": "gives the same answer as the contract, 260 random steps (seed 11)"
+        },
+        {
+          "group": "Demo model",
+          "title": "gives the same answer as the contract, 260 random steps (seed 4242)"
+        }
+      ]
+    },
+    {
+      "file": "test/review.test.js",
+      "tests": [
+        {
+          "group": "second review: the vault",
+          "title": "a stolen quantum-safe key gets one freeze and can't void the owner's signatures after that"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "known: one stolen wallet key vetoes recovery forever, even against the ML-DSA key plus the recovery address"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "an owner offer ends with a new key, a new backup or after 7 days"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "a vault given away as a trap can't pay out: it comes back frozen"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "known: an unused signature works until its deadline, but not for a new owner"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "known: check() says yes while USDG is paused or the recipient refuses"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "known: a one-wei deposit makes a deposit up to the exact limit fail"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "known: old leashes come back to life when a recovered owner unfreezes"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "every registration path stores the same bytes (dirty memory has no effect)"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "the same key in two vaults and the factory digest can't be mixed; a front-runner can't use owner calls"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "changeLeash can't reset today's or lifetime spending; lowering below spent only blocks"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "dirty high bits in Terms calldata are refused"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "restarting recovery restarts the clock; a cancel signature survives a restart"
+        },
+        {
+          "group": "second review: the vault",
+          "title": "every contract fits the size limit of the chain"
+        }
+      ]
+    },
+    {
+      "file": "test/verifier.test.js",
+      "tests": [
+        {
+          "group": "second review: forged signatures",
+          "title": "z norm bound at the exact edge"
+        },
+        {
+          "group": "second review: forged signatures",
+          "title": "hint encoding rules"
+        },
+        {
+          "group": "second review: forged signatures",
+          "title": "random hint sections with a matching c-tilde"
+        },
+        {
+          "group": "second review: forged signatures",
+          "title": "decompose edges incl. the q-1 corner, part 1/3"
+        },
+        {
+          "group": "second review: forged signatures",
+          "title": "decompose edges incl. the q-1 corner, part 2/3"
+        },
+        {
+          "group": "second review: forged signatures",
+          "title": "decompose edges incl. the q-1 corner, part 3/3"
+        },
+        {
+          "group": "second review: forged signatures",
+          "title": "honest keys: valid and mutated signatures, part 1/3"
+        },
+        {
+          "group": "second review: forged signatures",
+          "title": "honest keys: valid and mutated signatures, part 2/3"
+        },
+        {
+          "group": "second review: forged signatures",
+          "title": "honest keys: valid and mutated signatures, part 3/3"
+        }
+      ]
+    },
+    {
+      "file": "test/registry.test.js",
+      "tests": [
+        {
+          "group": "second review: the key store",
+          "title": "stored data equals an independent expansion, for honest and hostile keys"
+        },
+        {
+          "group": "second review: the key store",
+          "title": "strangers registering parts in any order can neither block nor corrupt a key"
+        },
+        {
+          "group": "second review: the key store",
+          "title": "registration starved of gas stores all correct data or nothing"
+        },
+        {
+          "group": "second review: the key store",
+          "title": "verify starved of gas reverts, never returns true for a bad signature"
+        },
+        {
+          "group": "second review: the key store",
+          "title": "raw calldata tricks: lengths, short data, wild offsets"
+        },
+        {
+          "group": "second review: the key store",
+          "title": "gas of each signed call, and signatures do not carry to another vault, action or nonce"
+        }
+      ]
+    }
+  ],
+  "gas": [
+    ["register the key", 12133589],
+    ["open a vault", 6052363],
+    ["set a leash", 3124219],
+    ["first payment", 62338],
+    ["next payment", 62568],
+    ["freeze", 46399],
+    ["withdraw", 2923353]
+  ],
+  "vectors": 60,
+  "mutations": 70,
+  "sources": [
+    {
+      "name": "LeashVault",
+      "sha256": "83c8610f8c3264727147ca54175d907018bdc5cdf0d61b1ce6007f9add59c818",
+      "lines": 469,
+      "bytes": 15076,
+      "code": "0x5518acba6cdc12b06e9441b51607154daca5a40ec2fb9e90a2f0830168f82685"
+    },
+    {
+      "name": "LeashFactory",
+      "sha256": "fc0449ddb7d637c005cf7e0165ab5fba83b05027dc108de3e7b5ac36d752433f",
+      "lines": 61,
+      "bytes": 17346,
+      "code": "0xcdb79ddddffcc804075231775b47682aa97760d81c2f44824e8bfa87c4688885"
+    },
+    {
+      "name": "LeashKeys",
+      "sha256": "07750bc18d966c31b4d2f3e3a4cd08cd266936613d0319a613f5fcb7394665e3",
+      "lines": 71,
+      "bytes": 13576,
+      "code": "0x976ba5ffdc1f99c53a74d1d4239788f1179df30df488c77221f469b7644ec658"
+    },
+    {
+      "name": "MLDSA44",
+      "sha256": "3a4d7b811001f9a08a80ab125c7c2f967b47688c8a8e64799ad21d98f2910144",
+      "lines": 2222,
+      "bytes": 85,
+      "code": "0x812482d02fc4dda6d8e50ac9abab4ad1ebdab453267888fbd23c48543cd2d808"
+    },
+    {
+      "name": "DataStore",
+      "sha256": "02260207273a58457d9a9d78d0d8290237a2e3862dd0e12b30bc0ee0b0f60759",
+      "lines": 17,
+      "bytes": 85,
+      "code": "0xac3eee17a84aa838346a452ccc7ebc1e358addc82a7ca2e0e5bcf9bebb702a01"
+    },
+    {
+      "name": "Common",
+      "sha256": "c68fab20d2d54d6359d8fb23083bf4352923a38270a14e0eccca038b775ec67e",
+      "lines": 44,
+      "bytes": null,
+      "code": null
+    }
+  ]
+}

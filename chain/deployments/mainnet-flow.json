@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-27",
+  "steps": [
+    {
+      "id": "register",
+      "what": "Register a quantum-safe key",
+      "tx": "0xd5742ed3892aa41ac1e3dc5c40d6f8bad42755d964981ea0e90cd2a685868cc5",
+      "gas": 12134715
+    },
+    {
+      "id": "open",
+      "what": "Open a vault",
+      "tx": "0x25554b2130042e3c62fd8cea477b1db649e205c708ad280c2871dc6b170e39cf",
+      "gas": 6073188
+    },
+    {
+      "id": "deposit",
+      "what": "Add 0.0003 ETH",
+      "tx": "0x8245096870ad920007184c029ac3231946c23a7be54699c8fd6386f00d92cbb3",
+      "gas": 22988
+    },
+    {
+      "id": "fund",
+      "what": "Give the agent a little ETH for fees",
+      "tx": "0x33f7ff9cacd79dadb5a48bf90794618f01470f548c368312c15fd916860ca96f",
+      "gas": 21089
+    },
+    {
+      "id": "leash",
+      "what": "Set a leash with both keys",
+      "tx": "0xa819753e431ea33ee87a0dfe40aa993bc1fdcc15dc89d19cf977a8ed67e2a8bb",
+      "gas": 3127393
+    },
+    {
+      "id": "pay",
+      "what": "The agent pays 0.0001 ETH",
+      "tx": "0x58526de9a75161fc7e027a8e0e4b1fc94c663db714cbf61179d28a852c301a58",
+      "gas": 62656
+    },
+    {
+      "id": "over",
+      "what": "The agent tries 0.0002 ETH at once",
+      "tx": "0x4111a28c3e55d68bbf4e828e946adda4dbaf0d59fc3eed98b2e7177c5cc0f2aa",
+      "gas": 38335,
+      "refused": "OverPayment"
+    },
+    {
+      "id": "daily",
+      "what": "The agent tries more than is left today",
+      "tx": "0xe1c43dbf48322126f4e2f905c752f1fca41994f10842af36b43ec8f7e9e3bfb6",
+      "gas": 38980,
+      "refused": "OverDaily"
+    },
+    {
+      "id": "stranger",
+      "what": "The agent tries an address that is not listed",
+      "tx": "0x29c81ae860247b2f2bdc2b2f082ad9fa9e0fb64e7db6b95a9310f5fb705c9e17",
+      "gas": 35938,
+      "refused": "NotAllowed"
+    },
+    {
+      "id": "freeze",
+      "what": "Freeze with the wallet alone",
+      "tx": "0x8f7f2b4747ad29b4834e81027ae31015e863bcb0dfe4d76a6a1d66bd6a0bef77",
+      "gas": 46486
+    },
+    {
+      "id": "frozen",
+      "what": "The agent tries to pay while frozen",
+      "tx": "0x2d078faebbd75a5fc7e77bef9eaecd609a1cbd4c5572aac4e2ddaa0018cd198d",
+      "gas": 27197,
+      "refused": "IsFrozen"
+    },
+    {
+      "id": "alone",
+      "what": "The wallet alone tries to take money out",
+      "tx": "0x2732de9d36842dd576440d47f2aa0885d19afa6a9e8d03a3dff3c3635e73e0b2",
+      "gas": 310257,
+      "refused": "BadSignature"
+    },
+    {
+      "id": "unfreeze",
+      "what": "Let the agent pay again with both keys",
+      "tx": "0xa0f965d87371faa180eb35f205b73d24c2011ec5a70b91da64141e59f6d892b8",
+      "gas": 2913693
+    },
+    {
+      "id": "u-approve",
+      "what": "Allow the vault to take 1 USDG",
+      "tx": "0xe174bb019151b595ae78fdbfec4bba6d3d79aea1ede390ada3dd5095a1d0d8f3",
+      "gas": 58101
+    },
+    {
+      "id": "u-deposit",
+      "what": "Add 1 USDG",
+      "tx": "0x770e4a7fe38717c7f9c70dc89f0c2dd38133949ff8cf6c5d8c6031abed5bd98e",
+      "gas": 73938
+    },
+    {
+      "id": "u-leash",
+      "what": "Set a USDG leash with both keys",
+      "tx": "0x0b3cb6dfeb00394a58d5986008de82c767f5304cd035754f62c522c18597c34c",
+      "gas": 3091360
+    },
+    {
+      "id": "u-pay",
+      "what": "The agent pays 0.5 USDG",
+      "tx": "0x3af7be68b820e247930411f9bb72a2dd43939f955a298b64f3c49ce6e337b0ba",
+      "gas": 85151
+    },
+    {
+      "id": "u-over",
+      "what": "The agent tries another 0.5 USDG",
+      "tx": "0x59862d0f9ecb9775fade77e762f378386aafa8cb4d69744c4070f8b73e3dec43",
+      "gas": 38957,
+      "refused": "OverDaily"
+    },
+    {
+      "id": "u-withdraw",
+      "what": "Take the USDG out with both keys",
+      "tx": "0x4deef753f9a7e67127f59c0504b5a0b749ec2fd635f850caca675d12f01ef427",
+      "gas": 2945931
+    },
+    {
+      "id": "u-revoke",
+      "what": "End the USDG leash",
+      "tx": "0xc230e36698e260ff69801e6b03b32a38ebcad0e1760afbc08a804a39548ddd76",
+      "gas": 49407
+    },
+    {
+      "id": "withdraw",
+      "what": "Take the ETH out with both keys",
+      "tx": "0x1c1e38675326a55b5906074d0f3ae650eeb790ce84312ddfd5f70b0dad8ebf19",
+      "gas": 2925302
+    },
+    {
+      "id": "revoke",
+      "what": "End the leash",
+      "tx": "0x90d64a3d7f1718ba12c075d09739ca2ea0c964fce0b55f0b98c16e0b25cc1508",
+      "gas": 49407
+    }
+  ],
+  "vault": "0xBb00E55284E213bE516DD6cD9d43fF69aa2c94AB",
+  "done": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "leashory-web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node build.js",
+    "dev": "node build.js --dev"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.5.4",
+    "esbuild": "0.28.2",
+    "ethers": "6.17.0",
+    "three": "0.169.0"
+  },
+  "type": "module"
+}

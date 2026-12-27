@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leashory proof</title><meta name="description" content="What was tested, what it runs on, and what can still go wrong. Try to break the leash yourself."><meta property="og:title" content="Leashory proof"><meta property="og:description" content="What was tested, what it runs on, and what can still go wrong. Try to break the leash yourself."><meta name="theme-color" content="#E8ECEF">{{share:proof}}
+<link rel="icon" href="/mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon.png"><link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="proofs">
+{{bar-proof}}
+<main id="main">
+<div class="plate"><h1>Look before you trust it</h1><p class="state">{{state}}</p>
+<div class="bird"><img src="/img/plate.webp" alt="The falcon seen from above" width="1536" height="1024">
+<a class="tag t1" href="#break">Try to break it</a><a class="tag t2" href="#tests">{{count}} tests</a><a class="tag t3" href="#chain">On the chain</a><a class="tag t4" href="#source">Source code</a><a class="tag t5" href="#risks">Known risks</a></div></div>
+
+<section id="break" class="dark"><div><h2>Try to break it</h2><p>Your browser sets up a small vault with one leash and then lets a greedy agent, a thief and an impatient backup have a go. One honest payment, eleven attacks.</p><p class="dim">This runs the rules of the demo, not the contract. In our tests both gave the same answer in 520 random steps.</p><button class="go" id="run" type="button">Run the attacks</button><p id="sum" role="status"></p></div><ol id="hits"></ol></section>
+
+<section id="chain" class="one"><h2>On the chain</h2><div>{{chain}}{{flow}}</div></section>
+
+<section id="tests" class="one"><h2>{{count}} tests, all passed</h2><div><p>Last run on {{date}}, on a test chain on our own computer. The tests attack the contract as an agent, a thief with one key, a dishonest shop and a stranger.</p>
+{{tests}}
+<p>We also broke the contract on purpose, one safety check at a time, in {{mutations}} ways. The tests noticed every one of them.</p><p>The signature check gives the right answer for all {{vectors}} official NIST vectors for ML-DSA-44.</p></div></section>
+
+<section id="source" class="one"><h2>Source code</h2><div>{{repo}}<p>These are the files the tests ran on. The fingerprint is SHA-256, so you can check that a copy is the same.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Source files"><table class="src"><thead><tr><th scope="col">File</th><th scope="col">Lines</th><th scope="col">SHA-256</th></tr></thead><tbody>{{source}}</tbody></table></div><p class="dim">{{compiler}}. The signature check is a copy of a verifier from an earlier project of the same author. Its logic is unchanged.</p></div></section>
+
+<section id="risks" class="one"><h2>What can still go wrong</h2><div><p class="big">Nobody outside this project has checked the contracts.</p><p>The code was written with an AI agent, which reviewed it first. Then two other AI agents went over it from scratch. They found four small weaknesses. We fixed two, softened one and accept one: a thief with one key can block a recovery. A third one reviewed the guard and the watcher, which came later. It found nothing in the contract and eleven mistakes in the watcher and the app, all fixed. None of this is an audit. These risks are known and remain:</p>
+<ol class="risks"><li><b>The agent key is ordinary.</b> It is not quantum-safe. If it is stolen, the thief can spend what is left of the leash, at the listed places only.</li><li><b>A listed place can cheat.</b> The contract limits where and how much, not what you get for it.</li><li><b>Two days at midnight.</b> The daily limit starts again at 00:00 UTC, so two daily limits can go within minutes.</li><li><b>Lost keys.</b> Without a backup file or a backup address, a lost key locks the money.</li><li><b>The backup address is powerful.</b> It can take the vault over after 14 days if nobody stops it.</li><li><b>A thief can block a recovery.</b> Whoever holds one of your two keys can stop a recovery again and again. If the other key is lost at the same moment, the money is stuck.</li><li><b>USDG has an issuer.</b> It can pause the token or block an address. The vault can’t prevent that.</li><li><b>The deposit limit has gaps.</b> ETH that is forced in, or USDG sent straight to the address, is not counted against it.</li><li><b>This website.</b> The quantum-safe key is made and used in your browser. A harmful extension, or a tampered copy of this page, could misuse it.</li></ol>
+<h3>An AI agent has paid from it</h3><p>On 27 December 2026 Claude, connected through our MCP server, paid 0.0001 ETH out of a vault that was opened on this website. It asked first about 0.00015 ETH, and the contract said no, because that was over the limit for one payment. The owner approved the payment in the AI app, and the money went to an address of the owner. The payments listed further up were run by a script.</p><h3>Still to do</h3><ul><li>An outside audit. None is booked.</li><li>A round with other wallets, such as Rabby and a phone wallet. With MetaMask and real ETH it is done: a new key, a vault, a deposit, a leash, a freeze and a withdrawal, all through this website.</li></ul></div></section>
+</main>
+{{foot}}
+<script type="module" src="/js/proof.js"></script>
+</body></html>

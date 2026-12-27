@@ -1,0 +1,22 @@
+<!-- Keys and recovery | Two keys guard the vault. Plan for the day you lose one of them. | Use it | Keys and recovery -->
+<section id="two"><h2>The two keys</h2>
+<dl class="def"><dt>Wallet</dt><dd>An ordinary wallet key. It sends the transactions. A large quantum computer could one day work it out from its public key.</dd><dt>Quantum-safe key</dt><dd>ML-DSA-44, standard FIPS 204. It is made in your browser and kept there, encrypted with your password. It signs messages and never sends anything itself.</dd></dl>
+<p>Use different places for the two. If both are on one computer with bad software on it, one thief can get both.</p></section>
+<section id="file"><h2>The backup file</h2>
+<p>The file holds the quantum-safe key, encrypted with the password you chose. Whoever has the file still needs the password. Whoever has both has the key.</p>
+<ul><li>Keep it outside this browser. Clearing browser data deletes the key here.</li><li>Test it. The app does this once when you save it, and you can load it in another browser at any time.</li><li>The <a href="/docs/signatures#file">format of the file</a> is public, so you don’t depend on this website to open it.</li></ul></section>
+<section id="backup"><h2>The backup address</h2>
+<p>A second wallet of yours that can take the vault over if you lose a key. You set it with both keys. When you need it:</p>
+<ol class="do"><li><b>Start.</b> The backup wallet makes a new quantum-safe key and starts the recovery.</li><li><b>Wait 14 days.</b> During that time either old key can stop it.</li><li><b>Finish.</b> The backup wallet becomes the owner, with the new key. The vault comes back frozen and without a guard, until you let the agents pay again.</li></ol>
+<div class="note"><b>A backup address needs watching.</b> Whoever controls it can take everything if nobody stops them within 14 days. The app and the <a href="/docs/watch">watcher</a> both show a running recovery. The rule also works the other way: a thief who holds one of your keys can keep stopping a recovery. They still can’t take money out with that one key.</div></section>
+<section id="lost"><h2>If something is lost or stolen</h2>
+<div class="wide" tabindex="0" role="region" aria-label="What to do"><table><thead><tr><th scope="col">What happened</th><th scope="col">What to do</th></tr></thead><tbody>
+<tr><th scope="row">The agent key was stolen</th><td>Freeze, or end that leash. Set a new one for a new key.</td></tr>
+<tr><th scope="row">The browser lost the quantum-safe key</th><td>Load the backup file.</td></tr>
+<tr><th scope="row">The quantum-safe key was stolen</th><td>Replace it, under Keys. This takes the old key, the new key and the wallet.</td></tr>
+<tr><th scope="row">The wallet was stolen, you still have it too</th><td>Take the money out or offer the vault to a new wallet. The thief can’t do either without the other key.</td></tr>
+<tr><th scope="row">The wallet is lost, with its recovery phrase</th><td>Freeze with the quantum-safe key from any wallet. Then recover with the backup address.</td></tr>
+<tr><th scope="row">A key is lost, and there is no backup file and no backup address</th><td>The money in the vault can’t be taken out. Not by you and not by us. Agents can go on paying within their leashes.</td></tr></tbody></table></div></section>
+<section id="move"><h2>Move to a new wallet</h2>
+<p>Offer the vault to the new wallet with both keys. It has 7 days to accept, and the vault then comes back frozen and without a guard. A new quantum-safe key or a new backup address ends the offer.</p>
+<p>Never accept a vault from someone else. Their leashes, their quantum-safe key and their backup address stay in it.</p></section>

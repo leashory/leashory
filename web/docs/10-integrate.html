@@ -1,0 +1,25 @@
+<!-- Build on it | Read a vault, verify it, and pay from any language, with tools you already have. | For developers | Build on it -->
+<section id="verify"><h2>First, make sure it is a real vault</h2>
+<p>Anyone can deploy a contract that looks like a vault. Only trust one that the factory knows.</p>
+<pre tabindex="0"><code>RPC=https://rpc.mainnet.chain.robinhood.com
+FACTORY={{factory-or}}
+
+cast call $FACTORY "isVault(address)(bool)" $VAULT --rpc-url $RPC</code></pre></section>
+<section id="read"><h2>Read a vault</h2>
+<pre tabindex="0"><code>cast call $VAULT "owner()(address)" --rpc-url $RPC
+cast call $VAULT "frozen()(bool)" --rpc-url $RPC
+cast call $VAULT "leashCount()(uint256)" --rpc-url $RPC
+cast call $VAULT "leftToday(uint256)(uint256)" 1 --rpc-url $RPC
+cast call $VAULT "recipientsOf(uint256)(address[])" 1 --rpc-url $RPC</code></pre>
+<p>Leashes are numbered from 1. Amounts are in the smallest unit: 18 decimals for ETH, 6 for USDG.</p></section>
+<section id="check"><h2>Test a payment</h2>
+<pre tabindex="0"><code>cast call $VAULT "check(uint256,address,address,uint256)(bytes4)" 1 $AGENT $TO 1000000 --rpc-url $RPC</code></pre>
+<p><code>0x00000000</code> means it would pass. Anything else is the first four bytes of the error it would give:</p>
+<div class="wide" tabindex="0" role="region" aria-label="Error codes"><table class="num"><thead><tr><th scope="col">Error</th><th scope="col">Code</th></tr></thead><tbody>{{selectors}}</tbody></table></div>
+<p>A yes is about the leash. The transfer itself can still fail if a recipient refuses ETH or USDG is paused.</p></section>
+<section id="pay"><h2>Pay</h2>
+<pre tabindex="0"><code>cast send $VAULT "pay(uint256,address,uint256,bytes32)" 1 $TO 1000000 \
+  $(cast format-bytes32-string "INV-1042") --rpc-url $RPC --account my-agent</code></pre>
+<p>If you write your own client, copy three habits from the package: check before you send, never send a second payment while one is waiting, and look for the reference in earlier <code>Paid</code> events so that a retry doesn’t pay twice.</p></section>
+<section id="accept"><h2>If you are the shop</h2>
+<p>You need nothing from Leashory to be paid. The money arrives as a normal transfer from the vault. To match it with an order, watch for <code>Paid</code> events with your address as <code>to</code> and read the <code>memo</code>. Check with <code>isVault</code> that the event came from a real vault, and check the amount. Anyone can write any reference.</p></section>

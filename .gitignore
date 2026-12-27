@@ -1,0 +1,16 @@
+node_modules/
+.env
+*.key
+.flow-keys*.json
+chain/artifacts/
+chain/cache/
+chain/cache-fork/
+chain/deployments/*
+!chain/deployments/mainnet.json
+!chain/deployments/mainnet-flow.json
+web/.test-cache/
+/site/
+/.dev/
+/.fork/
+/.practice/
+*.zip

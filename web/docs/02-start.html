@@ -1,0 +1,14 @@
+<!-- Open a vault | Try every step in the demo first, then open a vault with your wallet and a quantum-safe key. | Start | Open a vault -->
+<section id="demo"><h2>Start with the demo</h2>
+<p>The <a href="/app?demo">demo</a> has every step of the real vault, without a wallet and without money. It makes a real quantum-safe key and follows the same rules as the contract. You can pay as the agent, try to break the limits, skip to the next day, or lose a key and recover.</p>
+<p>What you do in the demo stays in your browser. “Start over” clears it.</p></section>
+<section id="need"><h2>What you need</h2>
+<p class="now">{{live-note}}</p>
+<ul><li>A browser with a wallet such as MetaMask or Rabby. The app looks for wallets that announce themselves by EIP-6963.</li><li>ETH on Robinhood Chain for network fees. Opening a vault with one leash takes about {{gas-start}} gas, which was {{eth-start}} ETH at the price we saw on {{date}}.</li><li>A place outside this browser for a backup file, such as a USB stick.</li></ul></section>
+<section id="open"><h2>Open a vault</h2>
+<ol class="do"><li><b>Connect your wallet.</b> This is the first key. It becomes the owner.</li><li><b>Make the quantum-safe key.</b> The app makes it in your browser and locks it with your password. Nobody can reset that password.</li><li><b>Save the backup file and test it.</b> The app opens the file once to make sure it works.</li><li><b>Register the key.</b> The contract works your public key out once and keeps the result, so later checks cost less. This is the most expensive step.</li><li><b>Open the vault.</b> The quantum-safe key signs once, to prove that it works before any money goes in.</li></ol></section>
+<section id="money"><h2>Add money</h2>
+<p>Add ETH or USDG through the app, up to 0.1 ETH and 500 USDG in each vault while the contracts are new. Anyone can add money, only both keys can take it out.</p>
+<div class="note"><b>Only send ETH or USDG.</b> Other ERC-20 tokens can be taken out with both keys. NFTs can’t, they would be stuck.</div></section>
+<section id="next"><h2>Then</h2>
+<ol class="do"><li><b><a href="/docs/leashes">Set the first leash.</a></b> Begin with small limits.</li><li><b><a href="/docs/keys#backup">Set a backup address.</a></b> A second wallet of yours that can take the vault over if you lose a key.</li><li><b><a href="/docs/agents">Connect the agent.</a></b></li><li><b><a href="/docs/watch">Let something watch.</a></b> A guard can freeze the vault while you sleep.</li></ol></section>

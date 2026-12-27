@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.webp binary
+*.jpg binary
+*.png binary
+*.woff2 binary
+chain/acvp_data/* linguist-vendored
+chain/contracts/MLDSA44.sol linguist-generated

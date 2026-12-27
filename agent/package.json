@@ -1,0 +1,38 @@
+{
+  "name": "leashory",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lets an AI agent check its limits and pay from a Leashory vault. SDK, command line, MCP server and a watcher for the owner. Unaudited.",
+  "type": "module",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./watch": {
+      "types": "./src/watch.d.ts",
+      "default": "./src/watch.js"
+    }
+  },
+  "bin": {
+    "leashory": "src/cli.js"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node test/rules.mjs && node test/run.mjs && node test/watch.mjs"
+  },
+  "dependencies": {
+    "ethers": "6.18.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3"
+  }
+}

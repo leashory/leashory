@@ -1,0 +1,45 @@
+<!-- Connect an agent | Give an agent its limits as tools: with MCP, in JavaScript, or on the command line. | For agents | Connect an agent -->
+<section id="setup"><h2>Set it up</h2>
+<p>The Leashory package lets an agent see its limits, test a payment, pay, and read its history. It runs on your computer or server, next to the agent. There is no service of ours in between, and the agent key stays there.</p>
+<p class="now">{{agent-note}}</p>
+<ol class="do"><li><b>Install.</b> Node 20 or newer, then <code>npm install --omit=dev</code> in the folder of the package.</li><li><b>Make the agent key.</b> <code>node src/cli.js new-key</code> shows the address and saves the key in <code>~/.leashory/agent.key</code>.</li><li><b>Set a leash</b> for that address in the app.</li><li><b>Send the agent a little ETH</b> for network fees. One payment takes about {{gas:pay}} gas.</li></ol></section>
+<section id="mcp"><h2>With MCP</h2>
+<p>For Claude, Cursor and every other app that speaks the Model Context Protocol:</p>
+<pre tabindex="0"><code>{
+  "mcpServers": {
+    "leashory": {
+      "command": "node",
+      "args": ["/full/path/to/agent/src/cli.js", "mcp"],
+      "env": { "LEASHORY_VAULT": "0x..." }
+    }
+  }
+}</code></pre>
+<dl class="def code"><dt>leash_limits</dt><dd>What may be paid right now, and to whom.</dd><dt>leash_check</dt><dd>Would this payment pass? Asks the contract and sends nothing.</dd><dt>leash_pay</dt><dd>Pays. Needs a reference, such as an invoice number.</dd><dt>leash_payment_status</dt><dd>Is a payment on the chain?</dd><dt>leash_history</dt><dd>Earlier payments, newest first.</dd></dl>
+<p>None of them shows the key, changes a limit or takes money out.</p></section>
+<section id="js"><h2>In JavaScript</h2>
+<pre tabindex="0"><code>const leash = await Leash.open({ vault: '0x...', key });
+
+await leash.limits();                          // what may be paid right now
+await leash.check({ to, amount: '0.002' });    // would it pass? sends nothing
+
+try {
+  const p = await leash.pay({ to, amount: '0.002', ref: 'INV-1042' });
+  console.log(p.tx);
+} catch (e) {
+  if (e.refused) console.log(e.code);          // for example OverDaily
+  else if (e.code === 'Pending') await leash.status(e.tx);  // sent, not seen yet
+  else throw e;
+}</code></pre>
+<p>Amounts are text, so no digit is lost. The same <code>ref</code> is never paid twice from one leash. It is written on the chain, where everyone can read it.</p></section>
+<section id="cli"><h2>On the command line</h2>
+<pre tabindex="0"><code>node src/cli.js limits
+node src/cli.js check 0x... 0.002
+node src/cli.js pay 0x... 0.002 INV-1042
+node src/cli.js history</code></pre>
+<p>Exit code 0 means done, 2 means refused by the leash, 1 means something else went wrong.</p></section>
+<section id="settings"><h2>Settings</h2>
+<dl class="def code"><dt>LEASHORY_VAULT</dt><dd>Address of the vault. The only one you need.</dd><dt>LEASHORY_LEASH</dt><dd>Number of the leash, if the key has more than one in that vault.</dd><dt>LEASHORY_KEY_FILE</dt><dd>Where the agent key is.</dd><dt>LEASHORY_RPC</dt><dd>Your own connection to the chain.</dd><dt>LEASHORY_MAX_FEE</dt><dd>Highest network fee for one payment, in ETH. 0.001 if left out.</dd></dl></section>
+<section id="id"><h2>Agents with an ERC-8004 number</h2>
+<p>ERC-8004 is a public list of agents on the chain. If your agent is in it, enter its number when you set a leash, and the app fills in its wallet address. Anyone can register any name there, so compare the address with the one its maker gives you. The leash is tied to the address: if the entry changes later, your leash does not.</p></section>
+<section id="safe"><h2>Before you let it pay alone</h2>
+<ul><li>The agent key is an ordinary key and not quantum-safe. The key file is not encrypted. The leash is what protects you.</li><li>A web page or a file can try to talk an agent into a payment. Let your AI app ask you before <code>leash_pay</code>, at least at first.</li><li>Use one key for each agent. Then you can end one without stopping the others.</li></ul></section>

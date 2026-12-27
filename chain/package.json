@@ -1,0 +1,16 @@
+{
+  "name": "leashory-chain",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Leashory contracts: agent payment vault with two keys. Unaudited.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@noble/hashes": "^1.8.0",
+    "@noble/post-quantum": "^0.5.2",
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "hardhat": "^2.29.2"
+  }
+}

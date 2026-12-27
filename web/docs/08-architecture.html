@@ -1,0 +1,22 @@
+<!-- How it is built | Three contracts, a web page without a server, and a package that runs on your side. | For developers | How it is built -->
+<section id="contracts"><h2>Three contracts</h2>
+<div class="fig">{{fig-contracts}}</div>
+<dl class="def"><dt>LeashFactory</dt><dd>Opens vaults and remembers which ones are real. It can’t touch a vault afterwards.</dd><dt>LeashVault</dt><dd>One for each vault you open. It holds the money, the leashes and the rules.</dd><dt>LeashKeys</dt><dd>Shared by all vaults. It stores each quantum-safe public key in a worked-out form and checks signatures.</dd></dl>
+<p>None of them has an owner, an upgrade path or a way to call other contracts freely. The price of that is that a mistake can’t be repaired: a fix means new contracts, and you move your money yourself.</p></section>
+<section id="payment"><h2>What happens in a payment</h2>
+<ol class="do"><li>The agent signs an ordinary transaction to <code>pay(leash, to, amount, memo)</code>.</li><li>The vault runs <code>check</code>: agent, freeze, end date, list, and the three limits.</li><li>It writes the new totals first and sends the money last, so a recipient that calls back in finds the limits already used.</li><li>It writes a <code>Paid</code> event with your reference.</li></ol>
+<p>No quantum-safe signature is needed for a payment. The decision that needed one was the leash.</p></section>
+<section id="two"><h2>What happens with two keys</h2>
+<ol class="do"><li>The app asks the chain for the current nonce, and the quantum-safe key signs the action, its exact values, the vault, the chain and a time limit of one hour.</li><li>Your wallet sends the transaction with that signature in it.</li><li>The vault checks that the sender is the owner, asks LeashKeys to check the signature, and uses up the nonce.</li></ol>
+<p>Change one digit and the signature no longer fits. See <a href="/docs/signatures">what is signed</a>.</p></section>
+<section id="verify"><h2>Checking a quantum-safe signature</h2>
+<p>There is no built-in instruction for ML-DSA on this chain, so the check is written as a contract. Most of the work is turning a public key into a large matrix. LeashKeys does that once, when you register the key, and stores the result as contract code that nobody can change. A check then takes about 2.9 million gas instead of many times that.</p></section>
+<section id="page"><h2>The website</h2>
+<p>Plain files, without a server that knows you: no account, no database, no analytics, no cookies. The page may only load its own scripts and only talk to the chain. Keys and names stay in your browser.</p></section>
+<section id="choices"><h2>Choices and what they cost</h2>
+<div class="wide" tabindex="0" role="region" aria-label="Choices"><table><thead><tr><th scope="col">Choice</th><th scope="col">Why</th><th scope="col">What it costs</th></tr></thead><tbody>
+<tr><th scope="row">No admin, no upgrades</th><td>Nobody can change your rules later</td><td>A mistake can’t be repaired in place</td></tr>
+<tr><th scope="row">A day is a UTC day</th><td>Simple to check and to explain</td><td>Two days’ limits around midnight</td></tr>
+<tr><th scope="row">The agent uses an ordinary key</th><td>A payment stays cheap</td><td>That key is not quantum-safe</td></tr>
+<tr><th scope="row">Either key can stop a recovery</th><td>A stolen backup wallet can’t simply take the vault</td><td>A thief with one key can block a real recovery</td></tr>
+<tr><th scope="row">Low deposit limits</th><td>The contracts are new and not audited</td><td>Not for large sums</td></tr></tbody></table></div></section>

@@ -1,0 +1,21 @@
+<!-- Leashes | A leash belongs to one agent and one currency. Choose limits you could stand to lose. | Use it | Leashes -->
+<section id="parts"><h2>What a leash holds</h2>
+<p>A vault can have many leashes. For each one you choose:</p>
+<dl class="def"><dt>Each payment</dt><dd>The most it can pay in one go.</dd><dt>Each day</dt><dd>The most it can pay between 00:00 and 24:00 UTC.</dd><dt>In total</dt><dd>The most it can ever pay. This never starts again, also not when you change the leash.</dd><dt>Places</dt><dd>1 to 8 addresses it may pay. Everything else is refused.</dd><dt>End</dt><dd>A moment after which it can’t pay, at most 366 days away.</dd></dl></section>
+<section id="limits"><h2>Choosing limits</h2>
+<p>Set the limits to what you could stand to lose. If the agent, or whoever stole its key, wants to spend all of it at the listed places, it can.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Examples"><table><thead><tr><th scope="col">Agent</th><th scope="col">Each payment</th><th scope="col">Each day</th><th scope="col">In total</th><th scope="col">End</th></tr></thead><tbody>
+<tr><th scope="row">Buys data a few times a day</th><td>1 USDG</td><td>5 USDG</td><td>60 USDG</td><td>30 days</td></tr>
+<tr><th scope="row">Pays one hosting bill a month</th><td>25 USDG</td><td>25 USDG</td><td>75 USDG</td><td>90 days</td></tr>
+<tr><th scope="row">A first trial</th><td>0.0002 ETH</td><td>0.0005 ETH</td><td>0.001 ETH</td><td>1 day</td></tr></tbody></table></div>
+<p class="dim">Examples, not advice.</p>
+<div class="note"><b>Two days at midnight.</b> The day starts again at 00:00 UTC. An agent that pays just before and just after midnight can use two days’ limits within minutes.</div></section>
+<section id="places"><h2>Places</h2>
+<p>Get each address from the shop itself, not from a message or a search result. The agent, the vault and the USDG contract can’t be on the list. Names are only for you: they are kept in your browser and never written to the chain.</p></section>
+<section id="change"><h2>Changing a leash</h2>
+<p>If a change only lowers limits or brings the end closer, the app asks for your wallet alone. If anything gets looser, it asks for both keys. What was already spent still counts.</p>
+<p>The agent and the currency can’t be changed. Set a new leash for that.</p></section>
+<section id="end"><h2>Freezing and ending</h2>
+<p><b>Freeze</b> stops every agent of the vault at once. You can still take money out. Letting the agents pay again takes both keys.</p>
+<p><b>End for good</b> stops one leash and can’t be undone.</p>
+<p>A payment that is already on its way may still go through if it reaches the chain before your freeze.</p></section>

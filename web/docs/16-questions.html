@@ -1,0 +1,19 @@
+<!-- Questions | Short answers to what people ask first. | Trust | Questions -->
+<section id="money"><h2>Money</h2>
+<h3>Can you take my money?</h3><p>No. We have no key to any vault, and the contracts have no admin.</p>
+<h3>What does Leashory earn?</h3><p>There is no fee in the contracts, and no way to add one.</p>
+<h3>Why only 0.1 ETH and 500 USDG?</h3><p>The contracts are new and nobody outside the project has audited them. The limit is built in, so higher limits mean new contracts.</p>
+<h3>Is there a token?</h3><p>{{token-note}}</p></section>
+<section id="agents"><h2>Agents</h2>
+<h3>Which AI can use it?</h3><p>Any app that speaks MCP, and any program that can run JavaScript or a command. See <a href="/docs/agents">Connect an agent</a>.</p>
+<h3>Can an agent get around its limit with many small payments?</h3><p>No. The day and the total count every payment. It can still use all of them up.</p>
+<h3>Can one agent have two leashes?</h3><p>Yes, for example one in ETH and one in USDG. Their limits don’t mix.</p></section>
+<section id="quantum"><h2>Quantum computers</h2>
+<h3>Is it quantum-proof?</h3><p>No, and be careful with anyone who says so. The second key uses a signature that is built to resist quantum computers. Your wallet, the agent key and the chain itself still use ordinary ones.</p>
+<h3>Then what is it good for?</h3><p>Today, it is a real second key: a stolen wallet can’t empty the vault. Later, a broken wallet key can’t either.</p></section>
+<section id="use"><h2>Using it</h2>
+<h3>Can I use it on a phone?</h3><p>The page works on a phone, inside the browser of a wallet app. The quantum-safe key then lives in that browser, so save the backup file somewhere else.</p>
+<h3>What if this website disappears?</h3><p>Your vault stays on the chain. The source, the <a href="/docs/signatures">message format</a> and the key file format are public, so every action can be done without us.</p>
+<h3>Can I see someone else’s vault?</h3><p>Yes, everything on the chain is public: balances, limits, places and payments. Don’t put anything private in a reference.</p></section>
+<section id="words"><h2>Words</h2>
+<dl class="def"><dt>Vault</dt><dd>The contract that holds your money.</dd><dt>Leash</dt><dd>The limits, places and end date of one agent.</dd><dt>Guard</dt><dd>An address that can freeze the vault and nothing else.</dd><dt>Backup address</dt><dd>A wallet that can take the vault over after 14 days.</dd><dt>Freeze</dt><dd>All agents of the vault stop paying until both keys let them go.</dd><dt>ML-DSA-44</dt><dd>The quantum-safe signature of the second key, from the NIST standard FIPS 204.</dd><dt>Gas</dt><dd>The unit in which the network counts work. Your fee is gas times the price of the moment.</dd><dt>MCP</dt><dd>Model Context Protocol, the way many AI apps connect to tools.</dd></dl></section>

@@ -1,0 +1,25 @@
+<!-- Security | What the contracts enforce, what you still have to trust, and what happens when something is stolen. | Trust | Security -->
+<section id="state"><h2>Where it stands</h2>
+<p class="big">Not audited by anyone outside the project.</p>
+<p>The contracts were written with an AI agent and reviewed by it, then reviewed from scratch by two other AI agents. {{count}} tests pass, and {{mutations}} deliberate mistakes in the contract were all caught by them. The guard and the watcher came later and were reviewed by a third. All this lowers the risk. It does not remove it. The <a href="/proof">proof page</a> shows all of it, including what the reviews found.</p></section>
+<section id="enforced"><h2>What the contracts enforce</h2>
+<p>These hold no matter what this website, an agent or we do.</p>
+<ul><li>An agent can only pay listed places, inside all three limits, before the end date.</li><li>Money leaves in two ways only: a payment inside a leash, or a withdrawal with both keys.</li><li>A signature works for one action, with exact values, in one vault, on one chain, once.</li><li>An agent key can never become the owner or the backup address.</li><li>A recovery takes 14 days and either key can stop it.</li><li>A vault that changes hands comes back frozen and without a guard.</li></ul></section>
+<section id="trust"><h2>What you still have to trust</h2>
+<dl class="def"><dt>Your devices</dt><dd>Bad software on the computer that holds both keys can use both.</dd><dt>This page</dt><dd>A tampered copy could show one thing and have you sign another. Your wallet shows the vault and the function, but it can’t read the quantum-safe part for you.</dd><dt>The signature check</dt><dd>If it wrongly accepted a signature, your wallet would still be needed. If it wrongly refused good ones, two-key actions would be blocked and the money stuck.</dd><dt>The libraries</dt><dd>Keys and signatures in the browser come from <code>@noble/post-quantum</code>, which has not been audited either.</dd><dt>USDG</dt><dd>Its issuer can pause it, block an address or change its contract.</dd><dt>The chain</dt><dd>Robinhood Chain orders the transactions. It can be slow or stop, also when you want to freeze.</dd></dl></section>
+<section id="threats"><h2>If this happens</h2>
+<div class="wide" tabindex="0" role="region" aria-label="Threats"><table class="threat"><thead><tr><th scope="col">What goes wrong</th><th scope="col">The worst it can do</th><th scope="col">What you can do</th></tr></thead><tbody>
+<tr><th scope="row">A web page talks the agent into paying</th><td>Spend what is left of the leash, at listed places</td><td>Freeze. Let your AI app ask before it pays</td></tr>
+<tr><th scope="row">The agent key is stolen</th><td>The same</td><td>End that leash, use a new key</td></tr>
+<tr><th scope="row">A listed place cheats</th><td>Take payments and deliver nothing</td><td>Remove the place</td></tr>
+<tr><th scope="row">The wallet is stolen</th><td>Freeze, tighten or end leashes, stop a recovery</td><td>Move the vault to a new wallet with both keys</td></tr>
+<tr><th scope="row">The quantum-safe key is stolen</th><td>Freeze the vault, stop a recovery</td><td>Replace the key</td></tr>
+<tr><th scope="row">Both keys are stolen</th><td>Everything</td><td>Nothing. Keep them apart</td></tr>
+<tr><th scope="row">The guard key is stolen</th><td>Freeze again and again</td><td>Remove the guard</td></tr>
+<tr><th scope="row">The backup wallet is stolen</th><td>Take the vault over after 14 days if nobody stops it</td><td>Stop the recovery, set another address</td></tr>
+<tr><th scope="row">A quantum computer breaks wallet keys</th><td>What a stolen wallet can do, and what stolen agent keys can do</td><td>Take the money out before that, or while the quantum-safe key still holds</td></tr>
+<tr><th scope="row">One key is stolen and the other is lost</th><td>The money is stuck, because the thief can keep stopping a recovery</td><td>Keep the backup file safe, so this can’t happen</td></tr></tbody></table></div></section>
+<section id="before"><h2>Before you sign</h2>
+<ul><li>Look at the address bar.</li><li>Read the sheet that lists what will happen, and compare the first and last characters of each address with the source you trust.</li><li>In your wallet, check that the transaction goes to your own vault.</li><li>Try a new address with a small amount first.</li></ul></section>
+<section id="report"><h2>Report a problem</h2><p>{{report}}</p><p>Please give us time to look before you publish it. The contracts can’t be paused or changed, so the only thing that helps people is telling them to freeze and move their money.</p></section>
+<section id="website"><h2>What this website sees</h2><p>The app has no account and no database. Your keys stay in your browser and your wallet. To read the chain, the app asks through a small relay on this site, because some internet providers block the chain’s own address. The relay forwards reads only: it can’t send a payment. If it is down, the app asks the public nodes directly. Whoever runs a node, a relay or the hosting can see which address is asked about, and from where.</p></section>

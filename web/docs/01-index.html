@@ -1,0 +1,24 @@
+<!-- How the leash works | The owner holds two keys. The agent holds a third one that can only pay, to the places you chose, up to the limits you set. | Start | How it works -->
+<section id="idea"><h2>The idea</h2>
+<p>An AI agent that buys things needs money. If you give it your wallet, it can lose everything. If you approve each payment by hand, it is not much of an agent.</p>
+<p>Leashory sits in between. Your money stays in a vault of your own on Robinhood Chain. Each agent gets a leash: which addresses it may pay, how much at a time, a day and in total, and until when. The contract checks every payment. Nobody at Leashory can step in, for you or against you.</p>
+<div class="fig">{{fig-parts}}</div></section>
+<section id="rule"><h2>One rule behind everything</h2>
+<p class="big">Loosening takes two keys. Tightening and stopping take one.</p>
+<p>The first key is your wallet. The second is a quantum-safe key, made in your browser with ML-DSA-44, a signature standard from NIST. A thief who gets one of them can stop your agents. They can’t take money out, raise a limit or add a place.</p></section>
+<section id="who"><h2>Who can do what</h2>
+<div class="wide" tabindex="0" role="region" aria-label="Who can do what"><table class="grid"><thead><tr><th scope="col">Action</th><th scope="col">Agent</th><th scope="col">Guard</th><th scope="col">Wallet alone</th><th scope="col">Quantum-safe key alone</th><th scope="col">Both keys</th></tr></thead><tbody>
+<tr><th scope="row">Pay a listed place</th><td class="y">Yes</td><td></td><td></td><td></td><td></td></tr>
+<tr><th scope="row">Freeze every payment</th><td></td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><th scope="row">Lower a limit, end a leash, remove a place</th><td></td><td></td><td class="y">Yes</td><td></td><td class="y">Yes</td></tr>
+<tr><th scope="row">Stop a recovery</th><td></td><td></td><td class="y">Yes</td><td class="y">Yes</td><td class="y">Yes</td></tr>
+<tr><th scope="row">Set or loosen a leash</th><td></td><td></td><td></td><td></td><td class="y">Yes</td></tr>
+<tr><th scope="row">Let agents pay again after a freeze</th><td></td><td></td><td></td><td></td><td class="y">Yes</td></tr>
+<tr><th scope="row">Take money out</th><td></td><td></td><td></td><td></td><td class="y">Yes</td></tr>
+<tr><th scope="row">Change a key, the owner, the guard or the backup address</th><td></td><td></td><td></td><td></td><td class="y">Yes</td></tr>
+</tbody></table></div>
+<p>We are not in the table. The contracts have no admin, can’t be upgraded, and no key of ours opens a vault.</p></section>
+<section id="life"><h2>The life of a leash</h2>
+<ol class="do"><li><b>Set.</b> Both keys sign the limits, the places and the end date.</li><li><b>Pay.</b> The agent pays on its own. Each payment is checked against the leash and written to the chain.</li><li><b>Refuse.</b> A payment outside the leash fails with a reason. The money does not move.</li><li><b>Tighten or stop.</b> You shorten the leash, freeze the vault or end the leash with your wallet alone.</li><li><b>End.</b> The date passes, the total is used up, or you end it. What is left stays in your vault.</li></ol></section>
+<section id="not"><h2>What it does not do</h2>
+<ul><li>It does not judge what the agent buys. A listed place can take the money and deliver nothing.</li><li>It does not trade, swap, hold NFTs, or pay with anything but ETH and USDG.</li><li>It does not protect against the issuer of USDG, who can pause the token or block an address.</li><li>It has not been audited by anyone outside the project. Read the <a href="/docs/security">security page</a> before you put money in.</li></ul></section>

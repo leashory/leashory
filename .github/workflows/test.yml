@@ -1,0 +1,44 @@
+name: Tests
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        file: [vault, mldsa, acvp, model, review, verifier, registry]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      # model.test.js compares the contract with the rules of the demo
+      - run: npm ci --prefix web
+      - run: npm ci
+        working-directory: chain
+      - run: npx hardhat test test/${{ matrix.file }}.test.js
+        working-directory: chain
+  site-and-agent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --prefix chain && npm ci --prefix agent && npm ci --prefix web
+      - run: npx hardhat compile
+        working-directory: chain
+      - run: npm test
+        working-directory: agent
+      - run: node web/build.js && node web/build.js --dev
+      - run: |
+          node serve.js --dev &
+          sleep 2
+          node web/test/demo.mjs
+          node web/test/watch.mjs
+          node web/test/site.mjs

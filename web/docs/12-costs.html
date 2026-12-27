@@ -1,0 +1,8 @@
+<!-- What it costs | Leashory takes no fee. You pay the network, and two-key steps cost far more than a payment. | For developers | Costs -->
+<section id="gas"><h2>Each step</h2>
+<div class="wide" tabindex="0" role="region" aria-label="Cost of each step"><table class="num three"><thead><tr><th scope="col">Step</th><th scope="col">Gas</th><th scope="col">ETH at 0.02 gwei</th></tr></thead><tbody>{{gas-eth}}</tbody></table></div>
+<p class="dim">Gas measured with ETH in our tests on {{date}}. The base fee of Robinhood Chain was 0.02 gwei when we looked on 26 December 2026. It changes, and your wallet shows the price of the moment.</p></section>
+<section id="why"><h2>Why two keys cost more</h2>
+<p>Checking a quantum-safe signature takes about 2.9 million gas. That work is the price of a signature that a quantum computer can’t forge. Payments don’t need it, so they stay cheap.</p></section>
+<section id="who"><h2>Who pays</h2>
+<ul><li>You pay for opening the vault and for everything you do with your keys.</li><li>The agent pays the fee of its own payments, from the little ETH it holds.</li><li>The guard pays for a freeze.</li></ul></section>

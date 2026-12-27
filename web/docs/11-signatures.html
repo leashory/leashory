@@ -1,0 +1,32 @@
+<!-- What is signed | The exact bytes behind every two-key action, and the format of the key file. | For developers | Signatures and key file -->
+<section id="message"><h2>The message</h2>
+<p>The quantum-safe key signs 32 bytes, with ML-DSA-44 and an empty context:</p>
+<pre tabindex="0"><code>keccak256(abi.encode(
+  bytes32 action,        // keccak256 of the text below
+  uint256 chainId,       // 4663
+  address vault,
+  uint256 nonce,         // vault.nonce()
+  uint64  deadline,      // seconds, the app uses one hour
+  bytes32 keccak256(abi.encode(...values))   // keccak256("") without values
+))</code></pre>
+<p>The vault gives the same result from <code>digest(action, args, nonce, deadline)</code>. Compare before you sign.</p></section>
+<section id="actions"><h2>The actions</h2>
+<div class="wide" tabindex="0" role="region" aria-label="Actions"><table class="abi"><thead><tr><th scope="col">Text</th><th scope="col">Hash</th></tr></thead><tbody>{{actions}}</tbody></table></div>
+<p><code>Terms</code> is <code>(address agent, address asset, uint128 perPayment, uint128 perDay, uint128 total, uint64 expires)</code>. For ETH, <code>asset</code> is the zero address.</p></section>
+<section id="vector"><h2>A value to test against</h2><p>If your code gives this digest, it builds the message the right way.</p>{{vector}}</section>
+<section id="open"><h2>Opening a vault</h2>
+<pre tabindex="0"><code>keccak256(abi.encode(
+  keccak256("Leashory.v1.Open(address owner,bytes32 keyHash)"),
+  uint256 chainId, address factory, address owner, bytes32 keyHash
+))</code></pre><p><code>keyHash</code> is the keccak256 of the 1,312 byte public key.</p></section>
+<section id="replay"><h2>Why a signature can’t be used twice</h2>
+<ul><li>Each success uses up the nonce, so every other signature for that nonce stops working too.</li><li>The chain, the vault and the exact values are part of the message.</li><li>A failed transaction does not use up the nonce. Its signature stays usable for the same action until the deadline.</li></ul></section>
+<section id="file"><h2>The key file</h2>
+<pre tabindex="0"><code>{
+  "format": "leashory-key", "version": 1, "scheme": "ML-DSA-44",
+  "name": "...", "created": 1766707200000,
+  "hash": "0x...",           // keccak256 of the public key
+  "pk": "0x...",             // public key, 1,312 bytes
+  "box": { "salt": "...", "iv": "...", "ct": "...", "iter": 600000 }
+}</code></pre>
+<p>The secret is a 32 byte seed. The password, in Unicode form NFKC, goes through PBKDF2-SHA-256 with the salt and 600,000 rounds. The result is an AES-256-GCM key that opens <code>ct</code> with <code>iv</code> and the public key as additional data. <code>salt</code>, <code>iv</code> and <code>ct</code> are base64. Key generation from the seed is the one in FIPS 204, so any ML-DSA-44 library can use it.</p></section>

@@ -1,0 +1,12 @@
+{
+  "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "txs": {
+    "keys": "0xc819c17d690e4116a2d230053baeeec29e47f7fdc4fc073b7bf816f3a0bbd1f5",
+    "factory": "0x5c2d844c9172c4c3b85eae9a1aa70424b31711ddbcc7256aa221492d15a4f33c"
+  },
+  "keys": "0x0d69334D9447c7573cE1ac2c59F99Ef382c6A2Ea",
+  "block": 147526527,
+  "date": "2026-12-27",
+  "factory": "0x484b68261B1D392E73EAF9fC3B928B0490eAbD15",
+  "verified": true
+}

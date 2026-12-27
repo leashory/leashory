@@ -1,0 +1,30 @@
+<!-- Watch and guard | See what deserves a look, and let a program freeze the vault when you are not there. | Use it | Watch and guard -->
+<section id="signals"><h2>What deserves a look</h2>
+<p>The app works these out from the vault and its history, under Watch. The watcher in the package uses the same rules.</p>
+<div class="wide" tabindex="0" role="region" aria-label="Signals"><table><thead><tr><th scope="col">Signal</th><th scope="col">When</th><th scope="col">Can trigger a freeze</th></tr></thead><tbody>
+<tr><th scope="row">Burst</th><td>An agent makes 5 payments within 10 minutes</td><td><code>burst</code></td></tr>
+<tr><th scope="row">Most of the day</th><td>80% of today’s limit is used</td><td><code>day</code></td></tr>
+<tr><th scope="row">Most of the total</th><td>90% of the total is used</td><td><code>total</code></td></tr>
+<tr><th scope="row">New place</th><td>An agent pays a listed place for the first time</td><td><code>newplace</code></td></tr>
+<tr><th scope="row">Recovery or offer</th><td>The vault may soon get a new owner</td><td>No, a freeze would not stop it</td></tr>
+<tr><th scope="row">Your keys were used</th><td>Money taken out, a leash set, a key, guard or backup changed in the last day</td><td>No</td></tr>
+<tr><th scope="row">Running low, ending soon</th><td>The vault holds less than an agent may still pay today, or a leash ends within 3 days</td><td>No</td></tr></tbody></table></div></section>
+<section id="guard"><h2>The guard</h2>
+<p>A guard is an address that can freeze the vault and nothing else. It can’t pay, let agents pay again, or touch a leash. It can be a program or a person you trust.</p>
+<p>You set it with both keys. If a guard freezes for no reason, let the agents pay again and remove it. A stolen guard key can annoy you, not rob you.</p></section>
+<section id="setup"><h2>Set up the watcher</h2>
+<p class="now">{{agent-note}}</p>
+<p>Run it on a computer that stays on, and not on the one the agent uses.</p>
+<ol class="do"><li><b>Make the guard key.</b> <code>node src/cli.js guard-key</code> shows its address. The key stays on that computer.</li><li><b>Set that address as the guard</b> in the app, under Watch.</li><li><b>Send it a little ETH</b> for network fees. A freeze costs about {{gas:freeze-n}} gas.</li><li><b>Start it.</b></li></ol>
+<pre tabindex="0"><code>LEASHORY_VAULT=0x...  LEASHORY_FREEZE_ON=burst  node src/cli.js watch</code></pre>
+<p>Without <code>LEASHORY_FREEZE_ON</code> it only tells you and needs no key. <code>watch once</code> looks a single time and ends with exit code 3 if something needs you now, which suits a scheduled task.</p></section>
+<section id="messages"><h2>Get the messages</h2>
+<p>Set <code>LEASHORY_WEBHOOK</code> to an https address, and every message is also sent there. The shape works with incoming webhooks of Slack and Discord, and with your own server:</p>
+<pre tabindex="0"><code>{
+  "text": "Leash 1 made 5 payments within 10 minutes.",
+  "content": "Leash 1 made 5 payments within 10 minutes.",
+  "vault": "0x...", "kind": "signal", "level": "act", "code": "burst", "tx": "0x..."
+}</code></pre>
+<p><code>kind</code> is <code>signal</code>, <code>froze</code>, <code>trouble</code> (the watcher can’t see the chain, is no longer the guard, has too little ETH, or could not freeze) or <code>back</code>.</p></section>
+<section id="limits"><h2>What it can’t do</h2>
+<ul><li>A burst or a new place triggers a freeze if it happened since the last look. On a first look it must be less than two hours old, so run <code>watch once</code> at least every hour.</li><li>It reacts after a payment. It does not stop that payment, the leash does.</li><li>It only works while it runs, and while it can reach the chain.</li><li>After you let the agents pay again, it waits for a new payment before it freezes again.</li></ul></section>

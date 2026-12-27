@@ -1,0 +1,84 @@
+{
+  "status": [
+    ["Contracts", "Live", "On Robinhood Chain since 27 December 2026, source code verified. Not audited"],
+    ["Demo", "Works", "The full app with made-up money, in your browser"],
+    ["App with real money", "Open", "At most 0.1 ETH and 500 USDG in each vault"],
+    ["Agent package, MCP server, command line", "Written and tested", "Not published yet"],
+    ["Watcher and guard", "Written and tested", "Part of the agent package"],
+    [
+      "Trial on Robinhood Chain",
+      "Done",
+      "22 transactions with a few cents, six of them refusals. All are on the proof page"
+    ],
+    [
+      "Trial with MetaMask",
+      "Done",
+      "Opened a vault, set a leash, froze it and took the money out, on this website with a little real ETH"
+    ],
+    [
+      "Trial with an AI agent",
+      "Done",
+      "Claude paid 0.0001 ETH through the MCP server, out of a vault opened on this website"
+    ],
+    ["Outside audit", "None", "Nothing is booked either"]
+  ],
+  "plan": [
+    [
+      "Open source.",
+      "Publish the contracts, this website and the agent package in one place, with a way to report problems."
+    ],
+    ["Try common wallets.", "Rabby and a phone wallet, each with a full round. MetaMask is done."],
+    ["Publish the package.", "On npm, so that connecting an agent takes one line."],
+    ["Outside audit.", "Before anyone thinks about higher limits. Those need new contracts."]
+  ],
+  "changes": [
+    {
+      "date": "2026-12-27",
+      "id": "live",
+      "title": "Live on Robinhood Chain",
+      "items": [
+        "The key store and the vault factory are on Robinhood Chain, and their source code is verified on Sourcify.",
+        "Every step was tried there with 0.0003 ETH and 1 USDG: 22 transactions, six of them refusals. The money came back.",
+        "MetaMask was tried on this website with a little real ETH, from a new key to taking the money out.",
+        "An AI agent paid for the first time: Claude, through the MCP server, with 0.0001 ETH from a vault opened on this website. It was told no for 0.00015 ETH, which was over its limit.",
+        "Before that, a full round on a practice chain found mistakes in the app, all fixed. Limits could not be typed, the cursor could jump, and a forgotten key password was a dead end.",
+        "The website reads the chain through its own read-only relay, so it also works where a provider blocks the chain’s address. The history of an older vault is read in parts, and what was read stays in your browser."
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "guard",
+      "title": "Guard, watcher and full docs",
+      "items": [
+        "New role: a guard that can freeze the vault and nothing else.",
+        "The agent package has a watcher. It reports what deserves a look and can freeze on a signal you choose.",
+        "The app has a Watch page, finds agents by their ERC-8004 number and saves the history as a spreadsheet.",
+        "A third AI agent reviewed the guard and the watcher. Nothing in the contract, eleven mistakes in the watcher and the app, all fixed.",
+        "Docs with one page for each subject, a search, a contract reference and a security page."
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "second-review",
+      "title": "Second review and rehearsal",
+      "items": [
+        "Two AI agents reviewed the contracts from scratch. They found four small weaknesses. Two are fixed, one is softened and one is accepted.",
+        "An offer to a new owner now ends after 7 days, and a new key or backup address cancels it.",
+        "A vault that changes hands comes back frozen.",
+        "The whole vault was rehearsed on a copy of Robinhood Chain."
+      ]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "app",
+      "title": "App, agent package and website",
+      "items": ["The app with its demo, the package with MCP server and command line, and this website."]
+    },
+    {
+      "date": "2026-12-26",
+      "id": "contracts",
+      "title": "First contracts",
+      "items": ["Vault, factory and key store, with tests against the official NIST vectors for ML-DSA-44."]
+    }
+  ]
+}
