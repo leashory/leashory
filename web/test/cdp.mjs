@@ -12,6 +12,9 @@ const BIN = [
   'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
 ].find((f) => f && fs.existsSync(f));
+// A build server has no graphics card. There the pages are tested without 3D, with the still picture instead, and the messages about that are expected.
+const CI = !!process.env.CI,
+  NO3D = /WebGL context|^No 3D here/;
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 export async function browser({
   width = 1280,
@@ -26,7 +29,7 @@ export async function browser({
       BIN,
       [
         '--headless=new',
-        ...(process.env.CI ? ['--no-sandbox'] : []),
+        ...(CI ? ['--no-sandbox', '--disable-3d-apis'] : []),
         '--remote-debugging-port=0',
         '--user-data-dir=' + dir,
         '--no-first-run',
@@ -49,6 +52,12 @@ export async function browser({
   const P = new Map(),
     errors = [],
     heard = {};
+  if (CI)
+    errors.push = (...a) =>
+      Array.prototype.push.apply(
+        errors,
+        a.filter((x) => !NO3D.test(x))
+      );
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data);
     if (d.id) {

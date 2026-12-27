@@ -108,6 +108,7 @@ try {
   if (wide > 0) throw new Error('scrolls sideways by ' + wide);
   console.log(`${n} checks passed at ${w}x${h}`, JSON.stringify(B.errors || []));
 } catch (e) {
+  if (process.env.CI) console.log('::error::' + String(e.message).slice(0, 900).replace(/\n/g, '%0A'));
   console.log('FAILED', e.message);
   process.exitCode = 1;
 }

@@ -192,6 +192,7 @@ try {
   if (B.errors.length) throw new Error('console: ' + B.errors.join('\n'));
   console.log(`${n} checks passed at ${w}x${h}`);
 } catch (e) {
+  if (process.env.CI) console.log('::error::' + String(e.message).slice(0, 900).replace(/\n/g, '%0A'));
   console.log('FAILED', e.message, B.errors.slice(0, 5));
   process.exitCode = 1;
 }

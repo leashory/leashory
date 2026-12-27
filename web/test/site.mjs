@@ -96,6 +96,7 @@ await B.until(
   9000
 ).catch(() => bad.push('no live fee'));
 bad.push(...B.errors);
+if (bad.length && process.env.CI) console.log('::error::' + [...new Set(bad)].join('%0A').slice(0, 900));
 console.log(
   bad.length ? 'PROBLEMS\n' + [...new Set(bad)].join('\n').slice(0, 3000) : 'all fine',
   `${seen.size} addresses, ${wants.length} links, ${pages.length} pages at three widths`
