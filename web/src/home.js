@@ -333,6 +333,7 @@ function start() {
     actR = 0,
     cardL = 0,
     cardT = 0,
+    cardB = 0,
     proofR = 0,
     proofT = 0,
     hh = 10 * Math.tan(T.MathUtils.degToRad(15));
@@ -364,6 +365,7 @@ function start() {
         actR = wx(a.right);
         cardL = wx(c.left);
         cardT = hh * (1 - (2 * (c.top + scrollY)) / H);
+        cardB = c.bottom + scrollY - (mob ? 62 : 0);
       }
       actB = hh * (1 - (2 * ($('.act').getBoundingClientRect().bottom + scrollY)) / H);
     }
@@ -434,10 +436,10 @@ function start() {
     if (i == 0) {
       const u = t * 0.5,
         w = (0.13 + len0 * 0.12) * (k ? 0.6 : 1);
-      s = k ? 0.62 : Math.max(0.7, Math.min(1.5, hw / 2.95, (hw - textR - 0.5) / 2.13));
+      s = k ? 0.62 : Math.max(0.7, Math.min(1.5, hw / 2.95, (hw - textR - 0.62) / 2.2));
       o.set(
-        (k ? hw * 0.28 : Math.min(textR + 0.98 * s + 0.3, hw - 1.15 * s - 0.2)) + Math.sin(u) * w,
-        (k ? hh * 0.62 + (scrollY / H) * hh * 2 : lerp(hh * 0.2, hh * 0.36, len0)) +
+        (k ? hw * 0.28 : Math.min(textR + 0.98 * s + 0.3 + w, hw - 1.15 * s - 0.2)) + Math.sin(u) * w,
+        (k ? hh * 0.62 + (scrollY / H) * hh * 2 : lerp(hh * 0.28, hh * 0.38, len0) + (scrollY / H) * hh * 2) +
           Math.sin(u * 2) * w * 0.5,
         Math.cos(u) * (k ? 0.25 : 0.5)
       );
@@ -491,7 +493,7 @@ function start() {
     } else {
       o.set(
         k ? hw * 0.6 : Math.min(hw - 0.95 * 0.72, Math.max(hw * 0.62, proofR + 1.1 * 0.72)),
-        (k ? hh * 0.86 : hh * 0.46) + Math.sin(t * 0.8) * 0.06,
+        (k ? Math.max(hh * 0.86, proofT + 0.5) : hh * 0.46) + Math.sin(t * 0.8) * 0.06,
         0
       );
       ry = Math.sin(t * 0.5) * 0.15 + mx * 0.3;
@@ -593,7 +595,7 @@ function start() {
       end = document.documentElement.scrollHeight - H;
     if (y != lastY) early = y < lastY ? 0.45 * H : 0;
     let to =
-      y < (mob ? Math.max(y0, mid[0] + (mid[1] - mid[0]) * 0.5) : y0) + early
+      y < Math.max(y0, cardB) + early
         ? 0
         : y < y2 + early * 0.7
         ? 1
@@ -614,13 +616,17 @@ function start() {
     const hurry = Math.min(0.12, (Math.abs(y - lastY) / H) * 1.6);
     lastY = y;
     st +=
-      Math.sign(to - st) * Math.min(Math.abs(to - st), (dt / 1.6 + hurry) * Math.max(1, Math.abs(to - st)));
+      Math.sign(to - st) *
+      Math.min(
+        Math.abs(to - st),
+        (dt / (mob && st < 1 ? 0.8 : 1.6) + hurry) * Math.max(1, Math.abs(to - st))
+      );
     const hand = st > 1.5 ? 1 : 0,
       k = st >= 3 ? 1 : st % 1,
       keepOut = (v, o, u) => (u ? lerp(v, o > 0 ? Math.max(v, o) : Math.min(v, o), u) : v),
       off = st % 1 ? 1 : 0;
     // a perched bird stays on the hand while the page moves
-    if (mob && i == 0) p = ss((fr - 0.6) / 0.4);
+    if (i == 0) p = ss((fr - 0.6) / 0.4);
     if (i == 3) p = lerp(p, ss((fr - 0.52) / 0.48), ss(ld * 2));
     else if (i == 2) p = lerp(p, 1, ss(ld * 1.5));
     glove.position.set(
@@ -800,10 +806,10 @@ function start() {
         const ut = at(actR),
           uc = at(cardL),
           least = ut < 0.9 ? (line(ut) - (actB + up - 0.2)) / q(ut) : 0,
-          most = uc < 0.96 ? (line(uc) - (cardT + up + 0.14)) / q(uc) : 9,
+          most = uc < 0.96 ? (line(uc) - (cardT + up + 0.4)) / q(uc) : 9,
           uf = at(A0.x + 2.05 * g),
           free = (line(uf) - A0.y - 0.47 * g) / q(uf),
-          bow = Math.max(0.12, least, Math.min(most, free, lerp(0.45, 1.2, len0)));
+          bow = Math.max(0.04, least, Math.min(most, free, lerp(0.45, 1.2, len0)));
         c = [
           A0,
           V(A0.x + 0.05 * g, A0.y + 0.3 * g),
@@ -857,7 +863,10 @@ function start() {
           );
         }
         if (!post) {
-          const lo = Math.min(hh + 0.12, Math.min(A0.y, B0.y) - (st > 2 ? 0.55 : 0.3));
+          const lo =
+            st > 2
+              ? Math.max(Math.min(A0.y, B0.y) - 0.55, Math.min(B0.y - 0.02, proofT + 0.16))
+              : Math.min(hh + 0.12, Math.min(A0.y, B0.y) - 0.3);
           for (const v of c) if (v !== A0) v.y = Math.max(v.y, lo);
         }
         c.push(B0);

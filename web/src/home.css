@@ -819,3 +819,17 @@ table,
 .hands .nb {
   text-wrap: nowrap;
 }
+@media (min-width: 821px) and (min-height: 781px) {
+  .side {
+    width: min(364px, 31vw);
+  }
+  .card {
+    padding: 18px 26px;
+  }
+  .card dl > div {
+    padding: 8px 0;
+  }
+  .coin {
+    padding: 9px 26px;
+  }
+}
