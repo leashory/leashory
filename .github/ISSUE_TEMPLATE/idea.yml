@@ -1,0 +1,10 @@
+name: An idea or a question
+description: Something that is missing or unclear
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to do?
+      description: Tell us about your agent and what it pays for, if you can.
+    validations:
+      required: true

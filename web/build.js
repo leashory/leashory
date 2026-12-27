@@ -128,6 +128,13 @@ fs.writeFileSync(
   path.join(out, '_headers'),
   `/*\n  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ${RPC} ${BACK}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n`
 );
+if (site.github) {
+  fs.mkdirSync(path.join(out, '.well-known'));
+  fs.writeFileSync(
+    path.join(out, '.well-known/security.txt'),
+    `Contact: ${site.github}/security/advisories/new\nExpires: 2027-12-01T00:00:00.000Z\nPreferred-Languages: en\nCanonical: ${site.url}/.well-known/security.txt\nPolicy: ${site.url}/docs/security#report\n`
+  );
+}
 // Every address of a script, a style or a picture carries the fingerprint of its content, so a browser never mixes files of two versions. Pictures first, then what names them.
 {
   const mark = (f) =>

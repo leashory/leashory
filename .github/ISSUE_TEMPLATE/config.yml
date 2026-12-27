@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: A security problem
+    url: https://github.com/leashory/leashory/security/advisories/new
+    about: Anything that could cost people money. Only the maintainers can read it.
+  - name: Docs
+    url: https://leashory.xyz/docs
+    about: How it works, step by step.

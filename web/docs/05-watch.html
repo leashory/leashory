@@ -15,8 +15,8 @@
 <section id="setup"><h2>Set up the watcher</h2>
 <p class="now">{{agent-note}}</p>
 <p>Run it on a computer that stays on, and not on the one the agent uses.</p>
-<ol class="do"><li><b>Make the guard key.</b> <code>node src/cli.js guard-key</code> shows its address. The key stays on that computer.</li><li><b>Set that address as the guard</b> in the app, under Watch.</li><li><b>Send it a little ETH</b> for network fees. A freeze costs about {{gas:freeze-n}} gas.</li><li><b>Start it.</b></li></ol>
-<pre tabindex="0"><code>LEASHORY_VAULT=0x...  LEASHORY_FREEZE_ON=burst  node src/cli.js watch</code></pre>
+<ol class="do"><li><b>Make the guard key.</b> <code>{{cli}} guard-key</code> shows its address. The key stays on that computer.</li><li><b>Set that address as the guard</b> in the app, under Watch.</li><li><b>Send it a little ETH</b> for network fees. A freeze costs about {{gas:freeze-n}} gas.</li><li><b>Start it.</b></li></ol>
+<pre tabindex="0"><code>LEASHORY_VAULT=0x...  LEASHORY_FREEZE_ON=burst  {{cli}} watch</code></pre>
 <p>Without <code>LEASHORY_FREEZE_ON</code> it only tells you and needs no key. <code>watch once</code> looks a single time and ends with exit code 3 if something needs you now, which suits a scheduled task.</p></section>
 <section id="messages"><h2>Get the messages</h2>
 <p>Set <code>LEASHORY_WEBHOOK</code> to an https address, and every message is also sent there. The shape works with incoming webhooks of Slack and Discord, and with your own server:</p>

@@ -84,8 +84,31 @@ export function parts(P, site, main, flow) {
     'live-note': main
       ? 'Vaults are live on Robinhood Chain and not audited. Start with a small amount.'
       : 'The live vault is not open yet. These are the steps as they will be, and you can try them all in the demo.',
-    'agent-note': main
-      ? 'The package is not on npm yet.'
+    cli: site.npm ? `npx ${esc(site.npm)}` : 'node src/cli.js',
+    'mcp-run': site.npm
+      ? `"command": "npx",
+      "args": ["-y", "${esc(site.npm)}", "mcp"]`
+      : '"command": "node",\n      "args": ["/full/path/to/agent/src/cli.js", "mcp"]',
+    install: site.npm
+      ? `Node 20 or newer is all it needs. <code>npx ${esc(
+          site.npm
+        )}</code> gets the package from npm when you first use it.`
+      : `Node 20 or newer. Get the code from ${
+          site.github ? `<a href="${esc(site.github)}" target="_blank" rel="noopener">GitHub</a>` : 'us'
+        }, then <code>npm install --omit=dev</code> in its <code>agent</code> folder.`,
+    contact: [
+      site.github && `<a href="${esc(site.github)}/issues" target="_blank" rel="noopener">GitHub</a>`,
+      site.x && `<a href="${esc(site.x)}" target="_blank" rel="noopener">X</a>`,
+      site.telegram && `<a href="${esc(site.telegram)}" target="_blank" rel="noopener">Telegram</a>`,
+    ]
+      .filter(Boolean)
+      .join(' or '),
+    'agent-note': site.npm
+      ? `The package is on <a href="https://www.npmjs.com/package/${esc(
+          site.npm
+        )}" target="_blank" rel="noopener">npm</a>. Not audited.`
+      : main
+      ? 'The package is not on npm yet. It runs from its folder.'
       : 'The package is written and tested. It is published when the contracts go live.',
     'contracts-short': main
       ? 'Live on Robinhood Chain. <a href="/proof#chain">Addresses</a>'

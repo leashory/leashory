@@ -2,14 +2,13 @@
 <section id="setup"><h2>Set it up</h2>
 <p>The Leashory package lets an agent see its limits, test a payment, pay, and read its history. It runs on your computer or server, next to the agent. There is no service of ours in between, and the agent key stays there.</p>
 <p class="now">{{agent-note}}</p>
-<ol class="do"><li><b>Install.</b> Node 20 or newer, then <code>npm install --omit=dev</code> in the folder of the package.</li><li><b>Make the agent key.</b> <code>node src/cli.js new-key</code> shows the address and saves the key in <code>~/.leashory/agent.key</code>.</li><li><b>Set a leash</b> for that address in the app.</li><li><b>Send the agent a little ETH</b> for network fees. One payment takes about {{gas:pay}} gas.</li></ol></section>
+<ol class="do"><li><b>Install.</b> {{install}}</li><li><b>Make the agent key.</b> <code>{{cli}} new-key</code> shows the address and saves the key in <code>~/.leashory/agent.key</code>.</li><li><b>Set a leash</b> for that address in the app.</li><li><b>Send the agent a little ETH</b> for network fees. One payment takes about {{gas:pay}} gas.</li></ol></section>
 <section id="mcp"><h2>With MCP</h2>
 <p>For Claude, Cursor and every other app that speaks the Model Context Protocol:</p>
 <pre tabindex="0"><code>{
   "mcpServers": {
     "leashory": {
-      "command": "node",
-      "args": ["/full/path/to/agent/src/cli.js", "mcp"],
+      {{mcp-run}},
       "env": { "LEASHORY_VAULT": "0x..." }
     }
   }
@@ -32,10 +31,10 @@ try {
 }</code></pre>
 <p>Amounts are text, so no digit is lost. The same <code>ref</code> is never paid twice from one leash. It is written on the chain, where everyone can read it.</p></section>
 <section id="cli"><h2>On the command line</h2>
-<pre tabindex="0"><code>node src/cli.js limits
-node src/cli.js check 0x... 0.002
-node src/cli.js pay 0x... 0.002 INV-1042
-node src/cli.js history</code></pre>
+<pre tabindex="0"><code>{{cli}} limits
+{{cli}} check 0x... 0.002
+{{cli}} pay 0x... 0.002 INV-1042
+{{cli}} history</code></pre>
 <p>Exit code 0 means done, 2 means refused by the leash, 1 means something else went wrong.</p></section>
 <section id="settings"><h2>Settings</h2>
 <dl class="def code"><dt>LEASHORY_VAULT</dt><dd>Address of the vault. The only one you need.</dd><dt>LEASHORY_LEASH</dt><dd>Number of the leash, if the key has more than one in that vault.</dd><dt>LEASHORY_KEY_FILE</dt><dd>Where the agent key is.</dd><dt>LEASHORY_RPC</dt><dd>Your own connection to the chain.</dd><dt>LEASHORY_MAX_FEE</dt><dd>Highest network fee for one payment, in ETH. 0.001 if left out.</dd></dl></section>

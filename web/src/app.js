@@ -2344,6 +2344,14 @@ function setup() {
               })
             )
           )
+        : /Android|iPhone|iPad/i.test(navigator.userAgent)
+        ? h(
+            '.res',
+            h('b', 'No wallet in this browser'),
+            'On a phone the vault opens inside the browser of your wallet app. ',
+            h('a', { href: `https://link.metamask.io/dapp/${location.host}/app` }, 'Open it in MetaMask'),
+            '. With another wallet app, open its browser and go to ' + location.host + '/app.'
+          )
         : h('.res', h('b', 'No wallet found'), 'Open this page in a browser with a wallet installed.'),
       err,
       h(

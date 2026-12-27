@@ -1,5 +1,7 @@
 # Leashory
 
+[![Tests](https://github.com/leashory/leashory/actions/workflows/test.yml/badge.svg)](https://github.com/leashory/leashory/actions/workflows/test.yml)
+
 A vault that lets an AI agent pay, inside limits its owner set. For Robinhood Chain (chain ID 4663).
 
 **Live on Robinhood Chain. Not audited.** Start with a small amount, or try it in the demo at [leashory.xyz](https://leashory.xyz/app?demo), without a wallet and without money.

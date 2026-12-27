@@ -39,6 +39,7 @@
       "title": "Live on Robinhood Chain",
       "items": [
         "The source code of the contracts, the tests, the website and the agent package is on GitHub, under the MIT license.",
+        "On a phone without a wallet in the browser, the app now says how to open it in a wallet app. Questions about the project have their own part in the docs.",
         "The key store and the vault factory are on Robinhood Chain, and their source code is verified on Sourcify.",
         "Every step was tried there with 0.0003 ETH and 1 USDG: 22 transactions, six of them refusals. The money came back.",
         "MetaMask was tried on this website with a little real ETH, from a new key to taking the money out.",

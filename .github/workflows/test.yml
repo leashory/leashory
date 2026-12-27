@@ -14,8 +14,8 @@ jobs:
       matrix:
         file: [vault, mldsa, acvp, model, review, verifier, registry]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       # model.test.js compares the contract with the rules of the demo
       - run: npm ci --prefix web
@@ -27,8 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: npm ci --prefix chain && npm ci --prefix agent && npm ci --prefix web
       - run: npx hardhat compile

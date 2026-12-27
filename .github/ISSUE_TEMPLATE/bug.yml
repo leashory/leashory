@@ -1,0 +1,25 @@
+name: Something is wrong
+description: A mistake in the app, the agent package or the docs
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Could it cost someone money? Then don't post it here, use the private report instead.
+        Never paste a seed phrase, a private key, a password or a key backup file.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we repeat it?
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Browser and wallet, or Node version
+      description: For example Chrome 143 with MetaMask, or Node 22
