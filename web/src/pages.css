@@ -1125,3 +1125,9 @@ dl + pre,
     height: auto;
   }
 }
+
+.dark li,
+.dark li > *,
+.dark td {
+  text-wrap: balance;
+}

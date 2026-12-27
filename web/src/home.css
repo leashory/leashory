@@ -805,3 +805,17 @@ table,
 .nb {
   white-space: nowrap;
 }
+
+/* the arm comes from behind the menu, and nothing shows through a panel */
+@media (min-width: 821px) {
+  .rail {
+    background: var(--fog);
+  }
+}
+.card,
+.coin {
+  background: #f7f9fb;
+}
+.hands .nb {
+  text-wrap: nowrap;
+}

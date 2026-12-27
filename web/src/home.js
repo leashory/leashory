@@ -4,7 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Knot } from './stage/knot.js';
 import { Bird, RING as BR } from './stage/bird.js';
 import { Flight } from './stage/flight.js';
-import { Line, Tube } from './stage/cord.js';
+import { Line, Tube, thickBraid } from './stage/cord.js';
 import RIG from './stage/rig.js';
 const $ = (s) => document.querySelector(s),
   $$ = (s) => [...document.querySelectorAll(s)],
@@ -212,6 +212,12 @@ function start() {
   const cl = new T.Group();
   sc.add(cl);
   const dark = new T.MeshStandardMaterial({ color: '#8d96a3', metalness: 1, roughness: 0.3 });
+  const ringSteel = new T.MeshStandardMaterial({
+    color: '#c6cdd5',
+    metalness: 1,
+    roughness: 0.3,
+    envMapIntensity: 1,
+  });
   const side = (d) => {
     const g = new T.Group(),
       add = (ge, m, x) => {
@@ -227,21 +233,40 @@ function start() {
     for (const x of [0.85, 0.95, 1.05])
       add(new T.TorusGeometry(0.27, 0.012, 10, 56), dark, x).rotation.set(0, Math.PI / 2, 0);
     add(new T.CylinderGeometry(0.13, 0.2, 0.2, 40), steel, 0.55).rotation.z = (d * Math.PI) / 2;
-    const s = new T.Shape();
-    s.absellipse(0, 0, 0.44, 0.33, 0, Math.PI * 2);
-    const h = new T.Path();
-    h.absellipse(0, 0, 0.27, 0.17, 0, Math.PI * 2);
-    s.holes.push(h);
-    const e = new T.ExtrudeGeometry(s, {
-      depth: 0.08,
-      bevelEnabled: true,
-      bevelSize: 0.05,
-      bevelThickness: 0.05,
-      bevelSegments: 10,
-      curveSegments: 72,
-    });
-    e.translate(0, 0, -0.04);
-    const l = new T.Mesh(e, steel);
+    // a rounded oval ring: no flat face that turns white in the light, and no seam
+    const e = new T.TorusGeometry(1, 0.1, 40, 120),
+      pp = e.attributes.position,
+      U = e.attributes.uv;
+    for (let i = 0; i < pp.count; i++) {
+      const a = U.getX(i) * Math.PI * 2,
+        b = U.getY(i) * Math.PI * 2,
+        nx = Math.cos(a) * 0.25,
+        ny = Math.sin(a) * 0.355,
+        n = Math.hypot(nx, ny);
+      pp.setXYZ(
+        i,
+        0.355 * Math.cos(a) + (nx / n) * Math.cos(b) * 0.13,
+        0.25 * Math.sin(a) + (ny / n) * Math.cos(b) * 0.13,
+        Math.sin(b) * 0.09
+      );
+    }
+    {
+      const w = 120,
+        h = 40;
+      e.computeVertexNormals();
+      const N = e.attributes.normal,
+        mix = (a, b) => {
+          const x = N.getX(a) + N.getX(b),
+            y = N.getY(a) + N.getY(b),
+            z = N.getZ(a) + N.getZ(b),
+            l = Math.hypot(x, y, z);
+          N.setXYZ(a, x / l, y / l, z / l);
+          N.setXYZ(b, x / l, y / l, z / l);
+        };
+      for (let k = 0; k <= h; k++) mix(k * (w + 1), k * (w + 1) + w);
+      for (let k = 0; k <= w; k++) mix(k, h * (w + 1) + k);
+    }
+    const l = new T.Mesh(e, ringSteel);
     l.position.x = 0.1 * d;
     l.rotation.x = d < 0 ? 0 : Math.PI / 2;
     g.add(l);
@@ -250,7 +275,18 @@ function start() {
   };
   const hands = [side(-1), side(1)];
   const thick = [new Tube(110, 0.2, 28), new Tube(110, 0.2, 28)];
-  thick.forEach((t) => cl.add(t.m));
+  {
+    const m = thickBraid();
+    thick.forEach((t) => {
+      t.m.material = m;
+      cl.add(t.m);
+    });
+  }
+  // words that leave at the top fade out before the falcon or the cord comes by
+  const leaving = [
+    ['.hands', innerWidth <= 820 ? 0.5 : 0.24, innerWidth <= 820 ? 0.66 : 0.44],
+    ['.back>div', 0.42, 0.6],
+  ].map(([q, a, b]) => ({ e: $(q), a, b, y: 0, o: 1 }));
 
   // drop resolution when the device cannot keep up
   // fewer pixels on a slow machine; when that does not make it faster (a window in the background is held back by the browser) it goes back to full sharpness
@@ -297,6 +333,8 @@ function start() {
     actR = 0,
     cardL = 0,
     cardT = 0,
+    proofR = 0,
+    proofT = 0,
     hh = 10 * Math.tan(T.MathUtils.degToRad(15));
   const secs = $$('section'),
     above = (k, y) => hh * (1 - (2 * (tops[k] - y)) / H);
@@ -330,6 +368,20 @@ function start() {
       actB = hh * (1 - (2 * ($('.act').getBoundingClientRect().bottom + scrollY)) / H);
     }
     tops = secs.map((s) => (s.querySelector('h1,h2') || s).getBoundingClientRect().top + scrollY);
+    for (const f of leaving) f.y = f.e.getBoundingClientRect().bottom + scrollY;
+    {
+      const g = document.createRange();
+      g.selectNodeContents($('.proof h2'));
+      proofR = ((g.getBoundingClientRect().right / W) * 2 - 1) * hw;
+      proofT =
+        hh *
+        (1 -
+          (2 *
+            (document.querySelector('.proof table').getBoundingClientRect().top +
+              scrollY -
+              (document.documentElement.scrollHeight - H))) /
+            H);
+    }
     mid = secs.map((s) => s.offsetTop + s.offsetHeight / 2 - H / 2);
   }
   addEventListener('resize', size);
@@ -385,7 +437,8 @@ function start() {
       s = k ? 0.62 : Math.max(0.7, Math.min(1.5, hw / 2.95, (hw - textR - 0.5) / 2.13));
       o.set(
         (k ? hw * 0.28 : Math.min(textR + 0.98 * s + 0.3, hw - 1.15 * s - 0.2)) + Math.sin(u) * w,
-        (k ? hh * 0.62 : lerp(hh * 0.2, hh * 0.36, len0)) + Math.sin(u * 2) * w * 0.5,
+        (k ? hh * 0.62 + (scrollY / H) * hh * 2 : lerp(hh * 0.2, hh * 0.36, len0)) +
+          Math.sin(u * 2) * w * 0.5,
         Math.cos(u) * (k ? 0.25 : 0.5)
       );
       ry = Math.sin(u) * 0.2 + mx * 0.3;
@@ -436,7 +489,11 @@ function start() {
         s = lerp(s, ps, e);
       }
     } else {
-      o.set(k ? hw * 0.6 : hw * 0.62, (k ? hh * 0.86 : hh * 0.46) + Math.sin(t * 0.8) * 0.06, 0);
+      o.set(
+        k ? hw * 0.6 : Math.min(hw - 0.95 * 0.72, Math.max(hw * 0.62, proofR + 1.1 * 0.72)),
+        (k ? hh * 0.86 : hh * 0.46) + Math.sin(t * 0.8) * 0.06,
+        0
+      );
       ry = Math.sin(t * 0.5) * 0.15 + mx * 0.3;
       rz = Math.sin(t * 0.6) * 0.04;
       s = k ? 0.25 : 0.72;
@@ -536,7 +593,7 @@ function start() {
       end = document.documentElement.scrollHeight - H;
     if (y != lastY) early = y < lastY ? 0.45 * H : 0;
     let to =
-      y < y0 + early
+      y < (mob ? Math.max(y0, mid[0] + (mid[1] - mid[0]) * 0.5) : y0) + early
         ? 0
         : y < y2 + early * 0.7
         ? 1
@@ -563,6 +620,7 @@ function start() {
       keepOut = (v, o, u) => (u ? lerp(v, o > 0 ? Math.max(v, o) : Math.min(v, o), u) : v),
       off = st % 1 ? 1 : 0;
     // a perched bird stays on the hand while the page moves
+    if (mob && i == 0) p = ss((fr - 0.6) / 0.4);
     if (i == 3) p = lerp(p, ss((fr - 0.52) / 0.48), ss(ld * 2));
     else if (i == 2) p = lerp(p, 1, ss(ld * 1.5));
     glove.position.set(
@@ -600,7 +658,11 @@ function start() {
       b0 = q.rz,
       c0 = q.ry;
     q = pose(i + 1, p2);
-    p1.lerp(p2, p);
+    {
+      const x = p1.x;
+      p1.lerp(p2, p);
+      if (i == 3) p1.x = lerp(x, p2.x, ss(p * 1.9));
+    }
     // hand and bird are both below the screen: bird and cord change place there and wait above
     if (st > 1.22 && !hand && ld > 0 && bp.y < -hh - 0.1 * cur.s) {
       first = 1;
@@ -700,8 +762,7 @@ function start() {
         A1,
         V(A1.x, top, 0.1),
         V(rx, top, 0.1),
-        V(rx, -hh - 0.8, 0.1),
-        V(bp.x - 0.25 * cur.s, -hh - 0.8, 0.1)
+        V(rx, Math.max(hh * 0.22, proofT + 0.35), 0.1)
       );
     const show = true;
     cord.m.visible = true;
@@ -796,7 +857,7 @@ function start() {
           );
         }
         if (!post) {
-          const lo = Math.min(hh + 0.12, Math.min(A0.y, B0.y) - 0.3);
+          const lo = Math.min(hh + 0.12, Math.min(A0.y, B0.y) - (st > 2 ? 0.55 : 0.3));
           for (const v of c) if (v !== A0) v.y = Math.max(v.y, lo);
         }
         c.push(B0);
@@ -905,12 +966,12 @@ function start() {
     }
     vis = show;
     // clasp
-    const shut = S.sign[0] && S.sign[1] ? 0 : S.sign[0] || S.sign[1] ? 0.62 : 1.05;
+    const shut = S.sign[0] && S.sign[1] ? 0 : (S.sign[0] || S.sign[1] ? 0.62 : 1.05) * (mob ? 0.7 : 1);
     cl0 += (shut - cl0) * (calm ? 1 : 1 - Math.exp(-dt * 5));
     cl.visible = Math.abs(at - 2) < 0.95;
     if (cl.visible) {
       cl.position.set(mob ? 0 : hw * 0.08, pg(2) - hh * 0.02, 1);
-      const cs = mob ? 0.52 : Math.min(1.12, hw / 3.6);
+      const cs = mob ? Math.min(0.5, hw / 2.75) : Math.min(1.12, hw / 3.6);
       cl.scale.setScalar(cs);
       cl.rotation.set(Math.sin(t * 0.6) * 0.1 + my * 0.25, mx * 0.35 + Math.sin(t * 0.5) * 0.1, 0);
       hands.forEach((g, j) => {
@@ -928,6 +989,14 @@ function start() {
         }
         thick[j].set(pts);
       });
+    }
+    for (const f of leaving) {
+      const o = Math.min(1, Math.max(0, ((f.y - y) / H - f.a) / (f.b - f.a)));
+      if (o !== f.o) {
+        f.o = o;
+        f.e.style.opacity = o;
+        f.e.style.visibility = o ? '' : 'hidden';
+      }
     }
     $('.sky').style.transform = `translate3d(${-mx * 18}px,${(-my * 12 - at * 7).toFixed(1)}px,0)`;
     first = 0;

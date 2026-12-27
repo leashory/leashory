@@ -328,6 +328,7 @@ function approve({ title: t, rows, plan, done, warn, after }) {
     render();
   };
   d.showModal();
+  d.scrollTop = 0;
 }
 
 /* ---------- panel ---------- */

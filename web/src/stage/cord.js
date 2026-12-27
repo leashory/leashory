@@ -318,6 +318,53 @@ export const cordMaterial = () =>
     emissiveMap: braid,
     emissiveIntensity: 0.5,
   });
+// the same braid seen from close by: strands with real relief, as in the logo. One tile is one crossing long and goes once around the cord.
+export const thickBraid = () => {
+  const W = 128,
+    H = 512,
+    c = document.createElement('canvas'),
+    b = document.createElement('canvas');
+  c.width = b.width = W;
+  c.height = b.height = H;
+  const g = c.getContext('2d'),
+    e = b.getContext('2d'),
+    C = g.createImageData(W, H),
+    B = e.createImageData(W, H);
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const s = x / W,
+        q = (y / H) * 4,
+        P = s + q + 100,
+        Q = s - q + 100,
+        over = (Math.floor(P) + Math.floor(Q)) & 1,
+        fa = P - Math.floor(P),
+        fb = Q - Math.floor(Q),
+        ac = over ? fa : fb,
+        al = over ? fb : fa,
+        h = Math.sqrt(Math.max(0, 1 - (2 * ac - 1) ** 2)) * (0.62 + 0.38 * Math.sin(Math.PI * al)),
+        k = 0.3 + 0.7 * Math.min(1, h * 1.15),
+        f = 0.96 + 0.04 * Math.sin(ac * 44),
+        i = (y * W + x) * 4;
+      C.data[i] = 228 * k * f;
+      C.data[i + 1] = 40 * k * f;
+      C.data[i + 2] = 22 * k * f;
+      C.data[i + 3] = 255;
+      B.data[i] = B.data[i + 1] = B.data[i + 2] = 255 * h;
+      B.data[i + 3] = 255;
+    }
+  g.putImageData(C, 0, 0);
+  e.putImageData(B, 0, 0);
+  const t = (v) => {
+      const x = new T.CanvasTexture(v);
+      x.wrapS = x.wrapT = T.RepeatWrapping;
+      x.repeat.set(9.42, 1);
+      x.anisotropy = 8;
+      return x;
+    },
+    map = t(c);
+  map.colorSpace = T.SRGBColorSpace;
+  return new T.MeshStandardMaterial({ map, bumpMap: t(b), bumpScale: 5, roughness: 0.55 });
+};
 export class Tube {
   constructor(n, rad, k = 12) {
     this.n = n;

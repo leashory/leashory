@@ -194,7 +194,11 @@ export function stage(canvas, box) {
     glove.rotation.y = mx * 0.12;
     glove.rotation.z = 0.06 + Math.sin(t * 0.7) * 0.008;
     sink = calm ? 0 : flight.dip * 0.55;
-    glove.position.set(-hw + 1.12 * gs, -hh + 0.92 * gs + sink, 0);
+    glove.position.set(
+      -hw + 1.12 * gs,
+      -hh + 0.92 * gs + Math.max(0, hh - hw) * 0.75 + sink,
+      0
+    ) /* a tall column: the hand stands higher, so the wings pass over the number */;
     const [ps, prz, pry] = pose(),
       f = calm || first ? 1 : 1 - Math.exp(-dt * 5.5);
     tmp.copy(bp);
