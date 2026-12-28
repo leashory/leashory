@@ -265,11 +265,25 @@ export function docs({ here, root, out, V, P, site, main, page }) {
       .map(([k, v]) => `<dt>${k}</dt><dd class="mono">${v}</dd>`)
       .join('')}</dl>`,
     status: T(
-      log.status.map(
-        ([a, b, c]) => `<tr><th scope="row">${esc(a)}</th><td><b>${esc(b)}</b></td><td>${esc(c)}</td></tr>`
-      )
+      log.status.map(([a, b, c, d]) => {
+        if (!d) throw new Error('log.json: no evidence for ' + a);
+        return `<tr><th scope="row">${esc(a)}</th><td><b>${esc(b)}</b></td><td>${esc(c)}</td><td>${
+          Array.isArray(d)
+            ? d
+                .map(
+                  ([t, u]) =>
+                    `<a href="${esc(u)}"${/^https/.test(u) ? ' target="_blank" rel="noopener"' : ''}>${esc(
+                      t
+                    )}</a>`
+                )
+                .join('<br>')
+            : `<span class="dim">${esc(d)}</span>`
+        }</td></tr>`;
+      })
     ),
-    plan: T(log.plan.map(([a, b]) => `<li><b>${esc(a)}</b> ${esc(b)}</li>`)),
+    plan: T(
+      log.plan.map(([a, b, d]) => `<li><b>${esc(a)}</b> ${esc(b)} <span class="dim">${esc(d)}</span></li>`)
+    ),
     changes:
       log.changes
         .map(

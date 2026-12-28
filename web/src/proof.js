@@ -156,3 +156,47 @@ B.onclick = async () => {
   B.disabled = false;
   B.textContent = 'Run them again';
 };
+
+// "Follow the money": the same run, read again by this browser. A step counts only if the chain says the same as this page.
+const real = $('#run-real');
+if (real)
+  (async () => {
+    const { ask, read, money } = await import('./core/run.js'),
+      li = [...real.querySelectorAll('.run li')],
+      steps = li.map((e) => ({ id: e.firstChild.textContent, tx: e.dataset.tx })),
+      live = $('#live'),
+      was = live.textContent,
+      { vault, usdg } = real.dataset;
+    live.textContent = 'Asking Robinhood Chain.';
+    for (const u of __CFG__.mainnet.rpc)
+      try {
+        const r = await fetch(u, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(ask(steps, vault, usdg)),
+            signal: AbortSignal.timeout(12000),
+          }),
+          out = read(await r.json(), steps, vault);
+        let good = 0;
+        out.rows.forEach((x, i) => {
+          const e = li[i],
+            ok =
+              x.ok === !('held' in e.dataset) &&
+              (!x.kind || e.children[1].textContent.startsWith(money(x.amount, x.asset)));
+          e.classList.add(ok ? 'seen' : 'off');
+          if (ok) good++;
+        });
+        for (const e of real.querySelectorAll('[data-sum]')) {
+          const [a, k] = e.dataset.sum.split('.');
+          e.textContent = money(out.sum[a][k], a);
+        }
+        live.textContent =
+          good === li.length
+            ? `Your browser just read all ${good} transactions from Robinhood Chain. They match this page.`
+            : `${li.length - good} of ${li.length} transactions do not match this page. Please tell us.`;
+        return;
+      } catch {
+        /* the next one */
+      }
+    live.textContent = 'The chain did not answer just now. ' + was;
+  })();

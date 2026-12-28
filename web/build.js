@@ -97,7 +97,8 @@ const V = parts(
   json(path.join(here, 'data/proof.json')),
   site,
   cfg.mainnet.contracts,
-  json(path.join(root, 'chain/deployments', (fork ? 'fork' : 'mainnet') + '-flow.json'))
+  json(path.join(root, 'chain/deployments', (fork ? 'fork' : 'mainnet') + '-flow.json')),
+  fork ? null : json(path.join(here, 'data/run.json'))
 ); // {{name}} in a page is filled in from here
 for (const f of fs.readdirSync(path.join(here, 'pages')))
   fs.writeFileSync(

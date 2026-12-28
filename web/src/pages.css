@@ -1131,3 +1131,160 @@ dl + pre,
 .dark td {
   text-wrap: balance;
 }
+/* proof: the first real run on a cord. Red beads moved money, steel beads changed a rule, a knot is where the contract held */
+.sums {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+.sums div {
+  padding: 14px 16px 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.sums dt {
+  font-size: 16px;
+  color: var(--soft);
+  font-weight: 600;
+}
+.sums dd {
+  margin: 6px 0 0;
+  font: 400 25px/1.25 Anton, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.sums dd span {
+  display: block;
+}
+#run-real .now {
+  margin-top: 22px;
+}
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 26px;
+  font-size: 16px;
+  color: var(--soft);
+}
+.key span {
+  position: relative;
+  padding-left: 26px;
+}
+.run {
+  position: relative;
+  list-style: none;
+  padding: 0;
+  margin-top: 14px;
+}
+.run::before {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 24px;
+  bottom: 24px;
+  width: 12px;
+  background: url(/img/rope-v.webp) 0 0/12px 12px;
+}
+.run li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 220px) 150px;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 11px 0 11px 42px;
+}
+.run li + li::after {
+  content: '';
+  position: absolute;
+  left: 42px;
+  right: 0;
+  top: 0;
+  border-top: 1px solid var(--line);
+}
+.run b {
+  font-weight: 600;
+}
+.run a {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.run li::before,
+.key span::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff, #c3cbd3 38%, #74808c 88%);
+  box-shadow: 0 1px 3px #10151f66;
+}
+.key span::before {
+  width: 16px;
+  height: 16px;
+  top: 5px;
+}
+.run .mv::before,
+.key .mv::before {
+  background: radial-gradient(circle at 34% 28%, #ffb3a3, #d92c16 42%, #7e1507 95%);
+}
+.run .held::before,
+.key .held::before {
+  border-radius: 5px;
+  background: var(--ink);
+  transform: rotate(45deg) scale(0.8);
+}
+.run .held b {
+  color: var(--deep);
+}
+.run .off {
+  background: #fbe4df;
+}
+@media (max-width: 1100px) {
+  .sums {
+    grid-template-columns: 1fr 1fr;
+  }
+  .run li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .run li > span {
+    grid-area: 1/1;
+  }
+  .run b {
+    grid-area: 2/1;
+  }
+  .run a {
+    grid-area: 1/2;
+  }
+}
+@media (max-width: 480px) {
+  .sums dd {
+    font-size: 21px;
+  }
+  .run li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .run a {
+    grid-area: 3/1;
+    text-align: left;
+    font-size: 16px;
+  }
+}
+@media (min-width: 561px) {
+  .stat th:first-child {
+    width: 23%;
+  }
+  .stat th:nth-child(2),
+  .stat td:nth-child(2) {
+    width: 14%;
+  }
+  .stat th:nth-child(4),
+  .stat td:nth-child(4) {
+    width: 24%;
+    padding-right: 0;
+  }
+  .stat td {
+    font-size: 17px;
+    line-height: 1.5;
+  }
+}

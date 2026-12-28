@@ -1,38 +1,87 @@
 {
   "status": [
-    ["Contracts", "Live", "On Robinhood Chain since 27 December 2026, source code verified. Not audited"],
+    [
+      "Contracts",
+      "Live",
+      "On Robinhood Chain since 27 December 2026, source code verified. Not audited",
+      [
+        ["Addresses", "/proof#chain"],
+        ["Verified source", "https://repo.sourcify.dev/4663/0x484b68261B1D392E73EAF9fC3B928B0490eAbD15"]
+      ]
+    ],
     [
       "Source code",
       "Open",
-      "Contracts, tests, website and agent package are on GitHub under the MIT license"
+      "Contracts, tests, website and agent package are on GitHub under the MIT license",
+      [["GitHub", "https://github.com/leashory/leashory"]]
     ],
-    ["Demo", "Works", "The full app with made-up money, in your browser"],
-    ["App with real money", "Open", "At most 0.1 ETH and 500 USDG in each vault"],
-    ["Agent package, MCP server, command line", "Written and tested", "Not published yet"],
-    ["Watcher and guard", "Written and tested", "Part of the agent package"],
+    ["Demo", "Works", "The full app with made-up money, in your browser", [["Open the demo", "/app?demo"]]],
+    ["App with real money", "Open", "At most 0.1 ETH and 500 USDG in each vault", [["Open the app", "/app"]]],
+    [
+      "Agent package, MCP server, command line",
+      "Written and tested",
+      "Not published yet",
+      [
+        ["Code", "https://github.com/leashory/leashory/tree/main/agent"],
+        ["Test runs", "https://github.com/leashory/leashory/actions"]
+      ]
+    ],
+    [
+      "Watcher and guard",
+      "Written and tested",
+      "Part of the agent package",
+      [
+        ["How it works", "/docs/watch"],
+        ["Code", "https://github.com/leashory/leashory/blob/main/agent/src/watch.js"]
+      ]
+    ],
     [
       "Trial on Robinhood Chain",
       "Done",
-      "22 transactions with a few cents, six of them refusals. All are on the proof page"
+      "22 transactions with a few cents, six of them refusals. All are on the proof page",
+      [["All 22 transactions", "/proof#run-real"]]
     ],
     [
       "Trial with MetaMask",
       "Done",
-      "Opened a vault, set a leash, froze it and took the money out, on this website with a little real ETH"
+      "Opened a vault, set a leash, froze it and took the money out, on this website with a little real ETH",
+      "No link. It was a private wallet, so this one is our word only."
     ],
     [
       "Trial with an AI agent",
       "Done",
-      "Claude paid 0.0001 ETH through the MCP server, out of a vault opened on this website"
+      "Claude paid 0.0001 ETH through the MCP server, out of a vault opened on this website",
+      "No link. It was a private wallet, so this one is our word only."
     ],
-    ["Outside audit", "None", "Nothing is booked either"]
+    ["Outside audit", "None", "Nothing is booked either", [["Known risks", "/proof#risks"]]]
   ],
   "plan": [
-    ["Try common wallets.", "Rabby and a phone wallet, each with a full round. MetaMask is done."],
-    ["Publish the package.", "On npm, so that connecting an agent takes one line."],
-    ["Outside audit.", "Before anyone thinks about higher limits. Those need new contracts."]
+    [
+      "Try common wallets.",
+      "Rabby and a phone wallet, each with a full round. MetaMask is done.",
+      "Done when each wallet has opened a vault, set a leash and taken the money out on this website."
+    ],
+    [
+      "Publish the package.",
+      "On npm, so that connecting an agent takes one line.",
+      "Done when it installs from npm and an agent has paid with that copy."
+    ],
+    [
+      "Outside audit.",
+      "Before anyone thinks about higher limits. Those need new contracts.",
+      "Done when a firm outside this project has published its report."
+    ]
   ],
   "changes": [
+    {
+      "date": "2026-12-29",
+      "id": "evidence",
+      "title": "Evidence next to every claim",
+      "items": [
+        "The proof page follows the money of the first real run. Your browser reads all 22 transactions from Robinhood Chain and compares them with what we wrote.",
+        "The status page has a link to check each part, and says so where there is nothing to check. Each plan now says when it counts as done."
+      ]
+    },
     {
       "date": "2026-12-28",
       "id": "scan",

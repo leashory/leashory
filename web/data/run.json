@@ -1,0 +1,149 @@
+{
+  "read": "2026-12-28",
+  "vault": "0xBb00E55284E213bE516DD6cD9d43fF69aa2c94AB",
+  "usdg": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+  "rows": [
+    {
+      "id": "register",
+      "block": 147527037,
+      "ok": true
+    },
+    {
+      "id": "open",
+      "block": 147527054,
+      "ok": true
+    },
+    {
+      "id": "deposit",
+      "block": 147527067,
+      "ok": true,
+      "kind": "in",
+      "asset": "ETH",
+      "amount": "300000000000000"
+    },
+    {
+      "id": "fund",
+      "block": 147527084,
+      "ok": true
+    },
+    {
+      "id": "leash",
+      "block": 147527108,
+      "ok": true
+    },
+    {
+      "id": "pay",
+      "block": 147527126,
+      "ok": true,
+      "kind": "paid",
+      "asset": "ETH",
+      "amount": "100000000000000"
+    },
+    {
+      "id": "over",
+      "block": 147527143,
+      "ok": false
+    },
+    {
+      "id": "daily",
+      "block": 147527160,
+      "ok": false
+    },
+    {
+      "id": "stranger",
+      "block": 147527179,
+      "ok": false
+    },
+    {
+      "id": "freeze",
+      "block": 147527197,
+      "ok": true
+    },
+    {
+      "id": "frozen",
+      "block": 147527211,
+      "ok": false
+    },
+    {
+      "id": "alone",
+      "block": 147527225,
+      "ok": false
+    },
+    {
+      "id": "unfreeze",
+      "block": 147527254,
+      "ok": true
+    },
+    {
+      "id": "u-approve",
+      "block": 147527276,
+      "ok": true
+    },
+    {
+      "id": "u-deposit",
+      "block": 147527294,
+      "ok": true,
+      "kind": "in",
+      "asset": "USDG",
+      "amount": "1000000"
+    },
+    {
+      "id": "u-leash",
+      "block": 147527324,
+      "ok": true
+    },
+    {
+      "id": "u-pay",
+      "block": 147527339,
+      "ok": true,
+      "kind": "paid",
+      "asset": "USDG",
+      "amount": "500000"
+    },
+    {
+      "id": "u-over",
+      "block": 147527346,
+      "ok": false
+    },
+    {
+      "id": "u-withdraw",
+      "block": 147527375,
+      "ok": true,
+      "kind": "out",
+      "asset": "USDG",
+      "amount": "500000"
+    },
+    {
+      "id": "u-revoke",
+      "block": 147527389,
+      "ok": true
+    },
+    {
+      "id": "withdraw",
+      "block": 147527414,
+      "ok": true,
+      "kind": "out",
+      "asset": "ETH",
+      "amount": "200000000000000"
+    },
+    {
+      "id": "revoke",
+      "block": 147527434,
+      "ok": true
+    }
+  ],
+  "sum": {
+    "ETH": {
+      "in": "300000000000000",
+      "paid": "100000000000000",
+      "out": "200000000000000",
+      "left": "0"
+    },
+    "USDG": {
+      "in": "1000000",
+      "paid": "500000",
+      "out": "500000",
+      "left": "0"
+    }
+  }
+}

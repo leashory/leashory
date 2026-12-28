@@ -1,4 +1,5 @@
 // Pieces that the pages share, filled in by build.js. Numbers on the pages come from data/proof.json (made by proof-data.mjs), never typed by hand; the number of mutations comes from the security review.
+import { money } from './src/core/run.js';
 export const esc = (s) =>
     String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])),
   n = (x) => Number(x).toLocaleString('en');
@@ -42,7 +43,7 @@ ${foot}
 <script type="module" src="/js/${js}.js"></script>
 </body></html>
 `;
-export function parts(P, site, main, flow) {
+export function parts(P, site, main, flow, run) {
   const count = P.files.reduce((a, f) => a + f.tests.length, 0),
     gas = Object.fromEntries(P.gas),
     lead = (cur) =>
@@ -137,20 +138,23 @@ export function parts(P, site, main, flow) {
         ['proof', '/proof'],
       ].map(([k, p]) => ['share:' + k, share(site, p)])
     ),
-    flow: flow?.done
-      ? `<h3>The first real run</h3><p>On ${esc(
-          flow.date
-        )} we tried the whole vault with a few cents. The refusals were sent on purpose.</p><div class="wide" tabindex="0" role="region" aria-label="First transactions"><table><tbody>${flow.steps
-          .map(
-            (x) =>
-              `<tr><th scope="row">${esc(x.what)}</th><td>${
-                x.refused ? 'Refused: ' + esc(x.refused) : 'Done'
-              }</td><td><a href="https://robinhoodchain.blockscout.com/tx/${
-                x.tx
-              }" target="_blank" rel="noopener">Transaction</a></td></tr>`
-          )
-          .join('')}</tbody></table></div>`
-      : '',
+    flow:
+      flow?.done && run
+        ? cord(flow, run, main)
+        : flow?.done
+        ? `<h3>The first real run</h3><p>On ${esc(
+            flow.date
+          )} we tried the whole vault with a few cents. The refusals were sent on purpose.</p><div class="wide" tabindex="0" role="region" aria-label="First transactions"><table><tbody>${flow.steps
+            .map(
+              (x) =>
+                `<tr><th scope="row">${esc(x.what)}</th><td>${
+                  x.refused ? 'Refused: ' + esc(x.refused) : 'Done'
+                }</td><td><a href="https://robinhoodchain.blockscout.com/tx/${
+                  x.tx
+                }" target="_blank" rel="noopener">Transaction</a></td></tr>`
+            )
+            .join('')}</tbody></table></div>`
+        : '',
     state: main ? 'Live, not audited' : 'Not on the chain yet',
     tests: [...groups]
       .map(
@@ -194,3 +198,53 @@ const GROUP = {
   'test/verifier.test.js': 'Second review: forged signatures',
   'test/registry.test.js': 'Second review: the key store',
 };
+// The first real run as a cord: a red bead moved money, a steel bead changed a rule, and a knot is where the contract held. proof.js reads the same things again from the chain.
+const SAY = { in: 'came in', paid: 'paid', out: 'taken out' };
+function cord(flow, run, main) {
+  if (
+    run.vault !== flow.vault ||
+    run.rows.length !== flow.steps.length ||
+    run.rows.some((r, i) => r.id !== flow.steps[i].id)
+  )
+    throw new Error('data/run.json is about another run. Run: node run-data.mjs');
+  const cell = (k) =>
+      ['ETH', 'USDG'].map((a) => `<span data-sum="${a}.${k}">${money(run.sum[a][k], a)}</span>`).join(''),
+    held = flow.steps.filter((s) => s.refused).length;
+  return `<div id="run-real" data-vault="${run.vault}" data-usdg="${
+    main.usdg
+  }"><h3>Follow the money of the first real run</h3><p>On ${new Date(
+    flow.date + 'T00:00:00Z'
+  ).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })} we tried the whole vault with a few cents of our own. The ${held} refusals were sent on purpose.</p>
+<dl class="sums"><div><dt>Came in</dt><dd>${cell('in')}</dd></div><div><dt>Paid by the agent</dt><dd>${cell(
+    'paid'
+  )}</dd></div><div><dt>Taken out by the owner</dt><dd>${cell(
+    'out'
+  )}</dd></div><div><dt>In the vault now</dt><dd>${cell('left')}</dd></div></dl>
+<p>What came in is what was paid plus what went out. The contracts have no fee, so nothing went to Leashory. The network fees were paid by the wallets.</p>
+<p class="now" id="live" role="status">Read from Robinhood Chain on ${esc(run.read)}.</p>
+<p class="key" aria-hidden="true"><span class="mv">Money moved</span><span class="set">A rule or a key</span><span class="held">Refused</span></p>
+<ol class="run">${flow.steps
+    .map((s, i) => {
+      const r = run.rows[i],
+        c = s.refused ? 'held' : r.kind ? 'mv' : 'set';
+      return `<li class="${c}" data-tx="${s.tx}"${s.refused ? ' data-held' : ''}><span>${esc(
+        s.what
+      )}</span><b>${
+        s.refused
+          ? 'Refused: ' + esc(s.refused)
+          : r.kind
+          ? `${money(r.amount, r.asset)} ${SAY[r.kind]}`
+          : 'Done'
+      }</b><a href="https://robinhoodchain.blockscout.com/tx/${
+        s.tx
+      }" target="_blank" rel="noopener" aria-label="Transaction: ${esc(s.what)}">Block ${n(
+        r.block
+      )}</a></li>`;
+    })
+    .join('')}</ol></div>`;
+}
