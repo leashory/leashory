@@ -126,8 +126,11 @@ for (const s of json(path.join(here, 'data/proof.json')).sources) {
 }
 fs.writeFileSync(
   path.join(out, '_headers'),
-  `/*\n  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ${RPC} ${BACK}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n`
-);
+  `/*\n  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' ${RPC} ${BACK}; base-uri 'none'; form-action 'none'; frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n` +
+    ['/', '/app', '/docs', '/docs/*', '/proof']
+      .map((x) => `${x}\n  Cache-Control: public, max-age=0, must-revalidate, no-transform\n`)
+      .join('')
+); // no-transform: the host must not add scripts of its own to a page
 if (site.github) {
   fs.mkdirSync(path.join(out, '.well-known'));
   fs.writeFileSync(
