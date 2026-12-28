@@ -1050,3 +1050,22 @@ dialog .alert,
 dialog .res {
   margin-bottom: 18px;
 }
+@media (max-width: 920px) {
+  .panel {
+    display: flow-root;
+  }
+}
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+@media (max-width: 920px) {
+  body:not(.open) .sky {
+    height: min(32dvh, 280px);
+    min-height: 210px;
+  }
+  .row.end + p.dim {
+    margin-top: 14px;
+  }
+}
