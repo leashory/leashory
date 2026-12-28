@@ -92,7 +92,11 @@ The fixes have been tested, but not reviewed again.
 
 ## Automated scan
 
-Slither 0.11.6, 2026-12-29, on the deployed source. A scanner knows common mistakes, not what a contract is meant to do, so this is not an audit. No high findings. Every medium and low one was looked at in the code:
+Slither 0.11.6 and Aderyn 0.6.8, 2026-12-28, on the deployed source. A scanner knows common mistakes, not what a contract is meant to do, so this is not an audit. The author of the code (an AI agent) compared every finding with the code and found nothing to change. Both scanners run again on GitHub when a contract changes (`.github/workflows/scan.yml`).
+
+### Slither
+
+No high findings.
 
 | Finding | Level | Places | Answer |
 |---|---|---|---|
@@ -104,3 +108,19 @@ Slither 0.11.6, 2026-12-29, on the deployed source. A scanner knows common mista
 | `shadowing-builtin` | Low | 2 | A parameter called `msg` in the verifier library. Only a name |
 
 The rest is informational: assembly and long numbers in the ML-DSA verifier, one low-level call for tokens, one missing `is ILeashFactory`.
+
+### Aderyn
+
+It knows two levels, high and low. Three kinds of finding are marked high. All three are false alarms:
+
+| Finding | Level | Places | Answer |
+|---|---|---|---|
+| `abi-encode-packed-hash-collision` | High | 1 | `DataStore` packs bytes to create a contract, not to make a hash. Only one part has a variable length, and its length is written in front |
+| `contract-locks-ether` | High | 1 | ETH leaves the vault through `pay` and `withdraw`. The transfer sits in the `Money` library, where the scanner does not look. The tests and real withdrawals on Robinhood Chain show it |
+| `reentrancy-state-change` | High | 3 | The call before the change goes to `LeashKeys.verify`. Its address is fixed, and it is a `view` call, so the chain itself forbids any change during it |
+| `centralization-risk` | Low | 12 | The owner of a vault controls that vault. Nobody controls the vaults of others |
+| `unchecked-return` | Low | 1 | `removeRecipient` calls `_live` only because it reverts when the leash has ended |
+| `state-no-address-check` | Low | 3 | Guard 0 means "no guard". The two owner values are always the caller |
+| `costly-loop`, `require-revert-in-loop` | Low | 5 | Loops are short: 5 key parts and at most 8 recipients. A bad entry must stop the whole action |
+| `push-zero-opcode`, `unspecific-solidity-pragma` | Low | 9 | Compiled with exactly 0.8.28 for Shanghai. It runs on Robinhood Chain |
+| `builtin-symbol-shadowing`, `literal-instead-of-constant`, `missing-inheritance` | Low | 28 | Style only |

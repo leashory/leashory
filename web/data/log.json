@@ -34,6 +34,14 @@
   ],
   "changes": [
     {
+      "date": "2026-12-28",
+      "id": "scan",
+      "title": "Automated scan",
+      "items": [
+        "Slither and Aderyn read the contracts. Every finding is answered in public. Nothing had to change. This is not an audit."
+      ]
+    },
+    {
       "date": "2026-12-27",
       "id": "live",
       "title": "Live on Robinhood Chain",

@@ -3,7 +3,7 @@ name: Scans
 on:
   push:
     branches: [main]
-    paths: ['chain/contracts/**', '.github/workflows/scan.yml', '.github/scan-report.py']
+    paths: ['chain/contracts/**', '.github/workflows/scan.yml', '.github/scan-report.py', 'chain/SECURITY-REVIEW.md']
   workflow_dispatch:
 permissions:
   contents: read
