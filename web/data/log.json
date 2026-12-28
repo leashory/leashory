@@ -36,6 +36,15 @@
       ]
     ],
     [
+      "Example agent",
+      "Written and tested",
+      "Buys from a paid service within a daily limit. On a test chain only, not with real money yet",
+      [
+        ["How it works", "/docs/example"],
+        ["Code", "https://github.com/leashory/leashory/tree/main/agent/examples/daily-report"]
+      ]
+    ],
+    [
       "Trial on Robinhood Chain",
       "Done",
       "22 transactions with a few cents, six of them refusals. All are on the proof page",
@@ -73,6 +82,15 @@
     ]
   ],
   "changes": [
+    {
+      "date": "2026-12-29",
+      "id": "example",
+      "title": "A complete example agent",
+      "items": [
+        "An agent that buys reports from a paid service until its daily limit is used up. You can try it on a test chain, without money.",
+        "The docs explain what a seller has to check before handing anything over."
+      ]
+    },
     {
       "date": "2026-12-29",
       "id": "evidence",

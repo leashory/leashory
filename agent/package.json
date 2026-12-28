@@ -27,7 +27,7 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node test/rules.mjs && node test/run.mjs && node test/watch.mjs"
+    "test": "node test/rules.mjs && node test/run.mjs && node test/watch.mjs && node test/example.mjs && node examples/daily-report/try.mjs"
   },
   "dependencies": {
     "ethers": "6.18.0"

@@ -33,7 +33,7 @@ The contracts have no admin, no upgrades and no fee. A mistake in them can't be 
 |---|---|
 | [`chain`](chain) | The contracts, their tests, and the scripts to deploy and rehearse |
 | [`web`](web) | The website, the vault app with its demo, and the docs |
-| [`agent`](agent) | For agents: JavaScript, command line and MCP server. For owners: a watcher that can freeze the vault |
+| [`agent`](agent) | For agents: JavaScript, command line and MCP server. For owners: a watcher that can freeze the vault. With an [example agent](agent/examples/daily-report) you can try without money |
 
 `LeashVault.sol` is the one to read first. `MLDSA44.sol` is generated from `chain/src` by `chain/scripts/build_verifier.js`.
 
@@ -60,7 +60,7 @@ Use a new wallet account without real money in it. The page has a list of steps 
 
 ```sh
 cd chain && npx hardhat test                    # contracts, takes a while
-cd agent && npm test                            # package, MCP server and watcher
+cd agent && npm test                            # package, MCP server, watcher and example
 cd web && node build.js --dev && cd .. && node serve.js --dev &
 cd web && node test/demo.mjs && node test/watch.mjs && node test/site.mjs   # needs Chrome
 ```

@@ -76,6 +76,10 @@ try {
 
 Amounts are text, in the asset of the leash (ETH or USDG). `ref` is written on the chain, where everyone can read it. The same `ref` is never paid twice from one leash.
 
+## A complete example
+
+[An agent that buys one report at a time](https://github.com/leashory/leashory/tree/main/agent/examples/daily-report) from a paid service, until the daily limit is used up. You can try it on a test chain, without money.
+
 ## Why a payment is refused
 
 | Code | Meaning |

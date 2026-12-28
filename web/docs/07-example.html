@@ -1,0 +1,37 @@
+<!-- An agent that buys reports | A complete example: a paid service, an agent that buys from it, and a daily limit that holds. | For agents | Example agent -->
+<section id="what"><h2>What it does</h2>
+<p>A small service sells a report about the state of the chain. An agent buys one every hour. The owner sets how much that may cost in a day. When the day is used up, the agent stops and goes on after 00:00 UTC.</p>
+<p>It is a plain program, without an AI model. There is one place in it where a model could decide if a report is worth its price.</p>
+<p><a href="https://github.com/leashory/leashory/tree/main/agent/examples/daily-report">The code on GitHub</a></p></section>
+<section id="try"><h2>Try it without money</h2>
+<p>With Node 20 or newer, in a copy of the repository:</p>
+<pre tabindex="0"><code>npm install --prefix chain
+npm install --prefix web
+npm install --prefix agent
+npm --prefix chain run compile
+node agent/examples/daily-report/try.mjs</code></pre>
+<p>The last line starts a test chain on your computer with the real contracts. It takes about ten seconds and prints this:</p>
+<pre tabindex="0"><code>The agent buys its third report.
+  Paid 0.5 USDG.
+It wants a fourth one on the same day.
+  Refused: OverDaily.
+The next day it goes on.
+  Paid 0.5 USDG.
+The service now asks for 5 USDG.
+  Refused: OverPayment.
+Somebody swaps the address of the service for their own.
+  Refused: NotAllowed.
+The owner freezes the vault, with one key.
+  Refused: IsFrozen.</code></pre>
+<p class="dim">Shortened. The dollars are made up.</p></section>
+<section id="steps"><h2>How one purchase goes</h2>
+<ol class="do"><li><b>Ask.</b> The service answers <code>402 Payment Required</code> with an order number, a price, an address and a time.</li><li><b>Check.</b> The agent asks the vault if this payment would pass. If not, nothing is sent.</li><li><b>Pay.</b> It writes the order to a file, then pays from the vault with the order number as the reference.</li><li><b>Collect.</b> The service finds the payment on the chain and hands over the report.</li></ol>
+<p>If the agent stops half way, it finds the order in its file, sees on the chain that it was paid, and collects the report. It does not pay twice.</p>
+<p class="dim">This uses the status code 402 of the web. It is not the x402 protocol.</p></section>
+<section id="seller"><h2>If you sell something</h2>
+<p>A seller needs no vault and no key, only an address. Before you hand anything over, check all of this:</p>
+<ul><li>The transaction went through, and the <code>Paid</code> event in it names your address, your asset and at least your price.</li><li>The reference is the order number you gave out.</li><li>The event comes from a real vault: <code>isVault</code> on the factory says yes. Anyone can write a contract that only says “Paid”.</li><li>The buyer shows something only the buyer has. The order number is public as soon as it is paid.</li></ul>
+<p>The service in the example does all four, and the tests try to get around each one.</p></section>
+<section id="real"><h2>With real money</h2>
+<p class="now">The contracts are not audited. Start with a leash of a few cents.</p>
+<p>Set up the agent as in <a href="/docs/agents#setup">Connect an agent</a>, and put the address of the service on the list of its leash. The settings are in the <a href="https://github.com/leashory/leashory/tree/main/agent/examples/daily-report#with-real-money">guide next to the code</a>. We have run this example on a test chain. Nobody has bought a report with real money yet.</p></section>
