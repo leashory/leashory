@@ -1,0 +1,35 @@
+# Two free scanners read the contracts. This is not an audit: they know common mistakes, not what the contracts are meant to do.
+name: Scans
+on:
+  push:
+    branches: [main]
+    paths: ['chain/contracts/**', '.github/workflows/scan.yml', '.github/scan-report.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  slither:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install slither-analyzer==0.11.6 solc-select==1.2.0 && solc-select install 0.8.28 && solc-select use 0.8.28
+      - run: |
+          for f in LeashFactory LeashKeys; do
+            slither chain/contracts/$f.sol --solc-args "--optimize --optimize-runs 200 --evm-version shanghai" --json $f.json --fail-none
+          done
+      - run: python .github/scan-report.py slither LeashFactory.json LeashKeys.json
+  aderyn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      # built from the tagged source, because the project offers no ready-made program for this version
+      - run: |
+          rustup toolchain install nightly-2025-09-20 --profile minimal
+          cargo +nightly-2025-09-20 install --git https://github.com/Cyfrin/aderyn --tag aderyn-v0.6.8 --locked aderyn
+      - run: |
+          mkdir -p scan/src && cp chain/contracts/*.sol scan/src/
+          printf '[profile.default]\nsrc = "src"\nsolc = "0.8.28"\nevm_version = "shanghai"\n' > scan/foundry.toml
+          cd scan && aderyn . --output report.json
+      - run: python .github/scan-report.py aderyn scan/report.json

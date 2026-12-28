@@ -89,3 +89,18 @@ The fixes have been tested, but not reviewed again.
 - The contracts went live on 27 December 2026 without an outside audit. The deposit limits (0.1 ETH, 500 USDG) stay for that reason.
 - The app was tried with MetaMask and real ETH, and an AI agent paid from a vault through the MCP server.
 - Still open: an outside audit, and a round with other wallets.
+
+## Automated scan
+
+Slither 0.11.6, 2026-12-29, on the deployed source. A scanner knows common mistakes, not what a contract is meant to do, so this is not an audit. No high findings. Every medium and low one was looked at in the code:
+
+| Finding | Level | Places | Answer |
+|---|---|---|---|
+| `incorrect-equality` | Medium | 5 | Meant that way. They ask "is it the same UTC day" and "is a recovery running" (0 = none). Nobody can shift these values with a transfer |
+| `uninitialized-local` | Medium | 1 | The list in `LeashKeys.verify` starts as zeros and is filled in the loop right after |
+| `timestamp` | Low | 12 | Limits per day, end dates and waiting times need the clock of the chain. A few seconds more or less change nothing in a wait of 7 or 14 days |
+| `missing-zero-check` | Low | 3 | Guard 0 means "no guard". Owner is the caller of the factory, and the factory checks that USDG is a contract |
+| `reentrancy-events` | Low | 1 | `depositUsdg` calls only USDG, and nothing is stored after the call |
+| `shadowing-builtin` | Low | 2 | A parameter called `msg` in the verifier library. Only a name |
+
+The rest is informational: assembly and long numbers in the ML-DSA verifier, one low-level call for tokens, one missing `is ILeashFactory`.
