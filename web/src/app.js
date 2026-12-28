@@ -2330,6 +2330,12 @@ function setup() {
         'p',
         'The wallet is one of the two keys of your vault. Connecting shows your address and moves nothing.'
       ),
+      h(
+        'p.dim',
+        'By using the app you agree to the ',
+        h('a', { href: '/docs/terms' }, 'terms'),
+        '. They also say what this page knows about you.'
+      ),
       l.length
         ? h(
             '.row.end',

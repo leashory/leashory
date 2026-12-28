@@ -77,6 +77,7 @@ export function parts(P, site, main, flow, run) {
       ['/docs/security', 'Security'],
       ['/docs/status', 'Status'],
       ['/docs/changes', 'Changes'],
+      ['/docs/terms', 'Terms and privacy'],
     ]
       .map(([h, t]) => `<a href="${h}">${t}</a>`)
       .join('')}${

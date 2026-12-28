@@ -84,6 +84,15 @@
   "changes": [
     {
       "date": "2026-12-29",
+      "id": "terms",
+      "title": "Terms and privacy",
+      "items": [
+        "A page that says what you agree to, what stays in your browser and who can see what.",
+        "On the home page the falcon keeps clear of the name and the headline, on phones and on computers."
+      ]
+    },
+    {
+      "date": "2026-12-29",
       "id": "example",
       "title": "A complete example agent",
       "items": [

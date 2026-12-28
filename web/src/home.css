@@ -821,6 +821,7 @@ table,
 }
 @media (min-width: 821px) and (min-height: 781px) {
   .side {
+    bottom: 28px;
     width: min(364px, 31vw);
   }
   .card {

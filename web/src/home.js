@@ -318,6 +318,7 @@ function start() {
       size();
     }
   }
+  const REACH = 1.75;
   let W,
     H,
     A,
@@ -336,6 +337,8 @@ function start() {
     cardB = 0,
     proofR = 0,
     proofT = 0,
+    barB = 0,
+    fit = 1,
     hh = 10 * Math.tan(T.MathUtils.degToRad(15));
   const secs = $$('section'),
     above = (k, y) => hh * (1 - (2 * (tops[k] - y)) / H);
@@ -385,6 +388,9 @@ function start() {
             H);
     }
     mid = secs.map((s) => s.offsetTop + s.offsetHeight / 2 - H / 2);
+    // on a phone the hand and the falcon share the room between the top bar and the headline: as big as fits, wings up
+    barB = hh * (1 - (2 * ($('.top').getBoundingClientRect().bottom + scrollY)) / H);
+    fit = mob ? Math.max(0.6, Math.min(1, (barB - (above(0, 0) + 0.46) - 0.13) / (1.09 + REACH * 0.62))) : 1;
   }
   addEventListener('resize', size);
   size();
@@ -436,10 +442,12 @@ function start() {
     if (i == 0) {
       const u = t * 0.5,
         w = (0.13 + len0 * 0.12) * (k ? 0.6 : 1);
-      s = k ? 0.62 : Math.max(0.7, Math.min(1.5, hw / 2.95, (hw - textR - 0.62) / 2.2));
+      s = k ? 0.62 * fit : Math.max(0.7, Math.min(1.5, hw / 2.95, (hw - textR - 0.66) / 2.36));
       o.set(
-        (k ? hw * 0.28 : Math.min(textR + 0.98 * s + 0.3 + w, hw - 1.15 * s - 0.2)) + Math.sin(u) * w,
-        (k ? hh * 0.62 + (scrollY / H) * hh * 2 : lerp(hh * 0.28, hh * 0.38, len0) + (scrollY / H) * hh * 2) +
+        (k ? hw * 0.28 : Math.min(textR + 1.5 * s + 0.3 + w, hw - 1.06 * s - 0.08)) + Math.sin(u) * w,
+        (k
+          ? above(0, scrollY) + 0.46 + 1.09 * fit + 0.05
+          : lerp(hh * 0.31, hh * 0.4, len0) + (scrollY / H) * hh * 2) +
           Math.sin(u * 2) * w * 0.5,
         Math.cos(u) * (k ? 0.25 : 0.5)
       );
@@ -579,7 +587,7 @@ function start() {
     rr += (RR[S.ring] - rr) * (calm ? 1 : 1 - Math.exp(-dt * 1.5));
     len0 += (S.len - len0) * (calm ? 1 : 1 - Math.exp(-dt * 1.7));
     // gauntlet keeps to the page
-    const gs = mob ? 0.6 : Math.max(0.7, Math.min(1.22, hw / 3.5, (actB + hh) / 1.5));
+    const gs = mob ? 0.6 * (st < 1 ? fit : 1) : Math.max(0.7, Math.min(1.22, hw / 3.5, (actB + hh) / 1.5));
     glove.scale.setScalar(gs);
     glove.rotation.y = mx * 0.12;
     glove.rotation.z = (mob ? 0.02 : 0.1) + Math.sin(t * 0.7) * 0.008;
@@ -806,7 +814,7 @@ function start() {
         const ut = at(actR),
           uc = at(cardL),
           least = ut < 0.9 ? (line(ut) - (actB + up - 0.2)) / q(ut) : 0,
-          most = uc < 0.96 ? (line(uc) - (cardT + up + 0.4)) / q(uc) : 9,
+          most = uc < 0.96 ? (line(uc) - (cardT + up + 0.52)) / q(uc) : 9,
           uf = at(A0.x + 2.05 * g),
           free = (line(uf) - A0.y - 0.47 * g) / q(uf),
           bow = Math.max(0.04, least, Math.min(most, free, lerp(0.45, 1.2, len0)));

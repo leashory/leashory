@@ -1288,3 +1288,10 @@ dl + pre,
     line-height: 1.5;
   }
 }
+
+/* a small heading belongs to the text below it */
+.docs p + h3,
+.docs ul + h3,
+.docs dl + h3 {
+  margin-top: 30px;
+}
