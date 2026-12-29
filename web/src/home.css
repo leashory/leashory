@@ -838,7 +838,7 @@ table,
   }
 }
 
-/* the menu: this page first, then the other pages, and the links to elsewhere at the foot, on the same left edge */
+/* the menu: this page first, then the other pages, then the links to elsewhere under each other, all on the same left edge */
 @media (min-width: 821px) {
   .rail {
     display: flex;
@@ -848,7 +848,18 @@ table,
     margin-top: 20px;
   }
   .soc {
-    margin: auto 0 30px -7px;
+    flex-direction: column;
+    margin: 18px 0 0 -7px;
+  }
+  .ic {
+    height: 42px;
+  }
+  .ic small {
+    top: 50%;
+    left: 37px;
+    right: auto;
+    transform: translateY(-50%);
+    font-size: 14px;
   }
 }
 @media (min-width: 821px) and (max-height: 820px) {
@@ -856,7 +867,10 @@ table,
     margin-top: 12px;
   }
   .soc {
-    margin-bottom: 22px;
+    margin-top: 10px;
+  }
+  .ic {
+    height: 34px;
   }
 }
 @media (max-width: 360px) {
