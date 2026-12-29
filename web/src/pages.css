@@ -143,14 +143,14 @@ pre {
 }
 .soc {
   display: flex;
-  gap: 12px;
+  gap: 2px;
 }
 .ic {
-  display: inline-grid;
-  justify-items: center;
-  align-content: center;
-  min-width: 34px;
-  min-height: 44px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
   text-decoration: none;
   color: var(--ink);
 }
@@ -160,6 +160,11 @@ pre {
   fill: currentColor;
 }
 .ic small {
+  position: absolute;
+  top: 34px;
+  left: 0;
+  right: 0;
+  text-align: center;
   font-size: 12px;
   line-height: 1.2;
   font-weight: 600;
@@ -1294,4 +1299,10 @@ dl + pre,
 .docs ul + h3,
 .docs dl + h3 {
   margin-top: 30px;
+}
+@media (max-width: 820px) {
+  .foot .soc {
+    width: 100%;
+    margin-left: -8px;
+  }
 }

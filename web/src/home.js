@@ -54,20 +54,6 @@ $('#fz').onclick = (e) => {
 };
 // fill these in when they exist; an empty value keeps "Coming soon" on the page
 const LIVE = __SITE__;
-for (const [id, k, n] of [
-  ['sx', 'x', 'X'],
-  ['st', 'telegram', 'Telegram'],
-])
-  if (LIVE[k]) {
-    const a = $('#' + id);
-    a.href = LIVE[k];
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.setAttribute('aria-label', n);
-    a.removeAttribute('aria-disabled');
-    a.removeAttribute('role');
-    a.querySelector('small').remove();
-  }
 if (LIVE.ticker) $('#tk').textContent = '$' + LIVE.ticker;
 if (LIVE.ca) {
   const b = document.createElement('button'),

@@ -6,11 +6,15 @@ export const esc = (s) =>
 const X =
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.3l-7.2 8.2L22.4 21h-6.600l-5.200-6.800L4.700 21H1.400l7.700-8.800L1 3h6.800l4.700 6.200L17.800 3zm-1.200 16h1.800L6.900 4.900H4.900z"/></svg>',
   TG =
-    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.100 18.700 19.600c-.2 1.100-.9 1.300-1.800.8l-4.900-3.600-2.400 2.300c-.3.3-.5.5-1 .5l.4-5 9.100-8.200c.4-.4-.1-.6-.6-.2L6.200 13.300l-4.900-1.500c-1-.3-1-1 .2-1.500L20.500 2.900c.9-.3 1.700.2 1.400 1.200z"/></svg>';
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.100 18.700 19.600c-.2 1.100-.9 1.300-1.800.8l-4.900-3.600-2.400 2.300c-.3.3-.5.5-1 .5l.4-5 9.100-8.200c.4-.4-.1-.6-.6-.2L6.200 13.300l-4.900-1.500c-1-.3-1-1 .2-1.500L20.500 2.900c.9-.3 1.700.2 1.400 1.200z"/></svg>',
+  GH =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.800 8.205 11.385.6.113.820-.258.820-.577 0-.285-.010-1.040-.015-2.040-3.338.724-4.042-1.610-4.042-1.610C4.422 18.070 3.633 17.700 3.633 17.700c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.070 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.760-1.605-2.665-.300-5.466-1.332-5.466-5.930 0-1.310.465-2.380 1.235-3.220-.135-.303-.540-1.523.105-3.176 0 0 1.005-.322 3.300 1.230.960-.267 1.980-.399 3-.405 1.020.006 2.040.138 3 .405 2.280-1.552 3.285-1.230 3.285-1.230.645 1.653.240 2.873.120 3.176.765.840 1.230 1.910 1.230 3.220 0 4.610-2.805 5.625-5.475 5.920.420.360.810 1.096.810 2.220 0 1.606-.015 2.896-.015 3.286 0 .315.210.690.825.570C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>';
 const soc = (name, url, icon) =>
   url
     ? `<a class="ic" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${name}">${icon}</a>`
     : `<a class="ic" role="link" aria-disabled="true" aria-label="${name}, coming soon">${icon}<small>Soon</small></a>`;
+const socs = (site) =>
+  soc('X', site.x, X) + soc('GitHub', site.github, GH) + soc('Telegram', site.telegram, TG);
 const share = (site, p) =>
   site.url
     ? `<link rel="canonical" href="${esc(site.url + p)}"><meta property="og:url" content="${esc(
@@ -52,10 +56,8 @@ export function parts(P, site, main, flow, run) {
         ['/proof', 'Proof'],
       ]
         .map(([h, t]) => `<a href="${h}"${h === cur ? ' aria-current="page"' : ''}>${t}</a>`)
-        .join('')}<span class="soc">${soc('X', site.x, X)}${soc(
-        'Telegram',
-        site.telegram,
-        TG
+        .join('')}<span class="soc">${socs(
+        site
       )}</span><a class="open" href="/app?demo"><span class="try">Try the </span>demo</a></nav></header>`;
   const groups = new Map();
   for (const f of P.files)
@@ -80,9 +82,8 @@ export function parts(P, site, main, flow, run) {
       ['/docs/terms', 'Terms and privacy'],
     ]
       .map(([h, t]) => `<a href="${h}">${t}</a>`)
-      .join('')}${
-      site.github ? `<a href="${esc(site.github)}" target="_blank" rel="noopener">GitHub</a>` : ''
-    }${soc('X', site.x, X)}${soc('Telegram', site.telegram, TG)}</nav></footer>`,
+      .join('')}<span class="soc">${socs(site)}</span></nav></footer>`,
+    soc: socs(site),
     'live-note': main
       ? 'Vaults are live on Robinhood Chain and not audited. Start with a small amount.'
       : 'The live vault is not open yet. These are the steps as they will be, and you can try them all in the demo.',
