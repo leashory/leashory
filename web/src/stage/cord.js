@@ -239,7 +239,7 @@ export class Line {
   // stay outside the outline of the bird: circles in the picture plane
   keep(q, sil, m) {
     for (let k = 0; k < 5; k++) {
-      for (let i = 1; i < this.n - 3; i++)
+      for (let i = 1; i < this.n - 7; i++)
         for (const s of sil) {
           const x = q[i].x - s.x,
             y = q[i].y - s.y,
@@ -317,7 +317,8 @@ export const cordMaterial = () =>
     emissive: '#c4200c',
     emissiveMap: braid,
     emissiveIntensity: 0.5,
-  });
+    transparent: true,
+  }); /* drawn in order with the falcon: over its belly, under the clip */
 // the same braid seen from close by: strands with real relief, as in the logo. One tile is one crossing long and goes once around the cord.
 export const thickBraid = () => {
   const W = 128,

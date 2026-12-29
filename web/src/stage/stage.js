@@ -260,7 +260,8 @@ export function stage(canvas, box) {
       if (fw) tmp.lerp(A1.copy(bird.hang), ss(fw)).normalize();
       bird.pull.lerp(tmp, rope.fresh || calm ? 1 : 1 - Math.exp(-dt * 7)).normalize();
       B0.copy(bird.pivot).addScaledVector(bird.pull, bird.hook * (1 + bird.long * fw));
-      bird.swivel.scale.y = 1 + bird.long * fw;
+      bird.girth = cord.rad / cur.s;
+      bird.clip(1 + bird.long * fw);
       G.localToWorld(B0);
       tmp.copy(bird.pull).negate();
       bird.swivel.quaternion.setFromUnitVectors(UP, tmp);
@@ -328,7 +329,16 @@ export function stage(canvas, box) {
     cord.rad = Math.max(0.02, 0.029 * Math.min(1, gs));
     if (calm) rope.fresh = 1;
     rope.update(c, sil, cord.rad + 0.065, calm ? 0 : dt, t);
-    cord.set(rope.r);
+    tmp.copy(bird.pivot);
+    G.localToWorld(tmp);
+    cord.set(
+      bird.straighten(
+        rope.r.map((q) => q.clone()),
+        B0,
+        tmp.subVectors(B0, tmp).normalize(),
+        cur.s
+      )
+    );
     knot.lead(tmp, rope.r, cord.rad);
     knot.set(A0, tmp, t2.set(1, 0.12, 0).applyAxisAngle(ZA, glove.rotation.z), 0.0185 * gs, cord.rad);
     first = 0;

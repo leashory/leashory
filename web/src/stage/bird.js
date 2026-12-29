@@ -5,6 +5,7 @@ const px = (x, y) => new T.Vector2((x / 1536 - 0.5) * 3, (0.5 - y / 1024) * 2),
   v2 = (q) => `vec2(${q.x.toFixed(4)},${q.y.toFixed(4)})`,
   f = (x) => x.toFixed(4);
 export const RING = px(880, 700),
+  HR = px(878, 685),
   SHOULDER = px(872, 590),
   FARROOT = px(1010, 690);
 const NEARTIP = px(90, 200),
@@ -117,7 +118,7 @@ const closing = sit(
     884,
     0.74
   )},q=P-c;
-  P=mix(P,c+r2(q,uClose)*(1.-.22*max(0.,uClose)),w);float h=smoothstep(330.,190.,X.y)*smoothstep(1040.,1120.,X.x);c=${at(
+  P=mix(P,c+r2(q,uClose)*(1.-.55*max(0.,uClose-.2)),w);float h=smoothstep(330.,190.,X.y)*smoothstep(1040.,1120.,X.x);c=${at(
     1160,
     270,
     985,
@@ -126,6 +127,34 @@ const closing = sit(
   )};P=c+r2(P-c,uHead*h);`
 );
 const tmpH = new T.Vector3(0.5, -0.86, 0);
+// where the eye is in each of the three pictures, seen from the feet: [angle, distance]. While one picture takes over from another, both are
+// turned and stretched around the feet so that their heads are in the same place: the bird stands up, and is never seen twice.
+const EYE = [
+  [1075, 592, 768, 512, (2 / 3) * 1.5],
+  [1302, 180, HALF.cx, HALF.cy, HALF.k],
+  [1101, 80, SIT.cx, SIT.cy, SIT.k],
+].map(([x, y, cx, cy, k], i) => {
+  const a = ((x - cx) / 512) * k - (i ? 0 : FOOT.x),
+    b = ((cy - y) / 512) * k - (i ? 0 : FOOT.y);
+  return [Math.atan2(b, a), Math.hypot(a, b)];
+});
+const warp = (q, i, an, ln, at = FOOT, f = 1, b = 0) => {
+  const t = an - EYE[i][0],
+    k = ln / EYE[i][1],
+    c = Math.cos(t) * k,
+    s = Math.sin(t) * k,
+    dx = at.x - FOOT.x,
+    dy = at.y - FOOT.y,
+    C = Math.cos(t + b) * k * f,
+    D = Math.sin(t + b) * k * f;
+  q.rotation.z = t + b;
+  q.scale.set(k * f, k * f, 1);
+  q.position.set(
+    FOOT.x + c * dx - s * dy - (C * at.x - D * at.y),
+    FOOT.y + s * dx + c * dy - (D * at.x + C * at.y),
+    0
+  );
+};
 export class Bird {
   constructor(R, tex) {
     this.group = new T.Group();
@@ -208,38 +237,132 @@ export class Bird {
     );
     this.fly = [this.far, this.legs, this.body, this.near];
     this.u.uFly.value = 1;
-    // swivel that carries the cord
+    // The clip that carries the cord. The steel ring of the harness is built again in 3D, exactly over the painted one, so the loop of the clip really goes through it.
     const steel = new T.MeshStandardMaterial({
-      color: '#d3d9e0',
-      metalness: 1,
-      roughness: 0.2,
-      envMapIntensity: 1.3,
-      depthTest: false,
-      transparent: true,
-    });
+        color: '#c9cfd7',
+        metalness: 1,
+        roughness: 0.24,
+        envMapIntensity: 1.15,
+        transparent: true,
+      }),
+      dark = steel.clone();
+    dark.color.set('#7f8894');
+    const gx = (HR.x / 3 + 0.5) * R.nx,
+      gy = (0.5 - HR.y / 2) * R.ny,
+      at0 = Math.round(gy) * (R.nx + 1) + Math.round(gx);
+    this.pivot = new T.Vector3(HR.x, HR.y, (R.z[at0] || 0) / 1000);
+    // the strap lies over the upper part of the painted ring, so that part is left out
+    this.ring = new T.Mesh(new T.TorusGeometry(0.0475, 0.0068, 14, 64, 4.95), steel);
+    this.ring.renderOrder = 5;
+    this.ring.onBeforeRender = (g) => g.clearDepth();
+    this.group.add(this.ring);
     this.swivel = new T.Group();
-    this.pivot = new T.Vector3(RING.x, RING.y - 0.075, 0.3);
-    this.swivel.position.copy(this.pivot);
     this.group.add(this.swivel);
-    const add = (g, y, o) => {
-      const m = new T.Mesh(g, steel);
-      m.position.y = y;
-      m.renderOrder = o;
-      this.swivel.add(m);
-      return m;
-    };
-    add(new T.TorusGeometry(0.038, 0.011, 12, 36), -0.02, 5);
-    add(new T.CylinderGeometry(0.017, 0.017, 0.05, 20), -0.075, 6);
-    add(new T.CylinderGeometry(0.034, 0.028, 0.1, 24), -0.14, 7);
-    add(new T.TorusGeometry(0.034, 0.007, 10, 30), -0.1, 8).rotation.x = Math.PI / 2;
-    this.hook = 0.18;
+    this.stem = new T.Group();
+    this.end = new T.Group();
+    this.swivel.add(this.stem, this.end);
+    const add = (to, g, y, m = steel) => {
+        const q = new T.Mesh(g, m);
+        q.position.y = y;
+        q.renderOrder = 6;
+        to.add(q);
+        return q;
+      },
+      loop = add(this.swivel, new T.TorusGeometry(0.027, 0.0078, 14, 48), -0.0605);
+    loop.rotation.y = 1.02;
+    add(this.stem, new T.CylinderGeometry(0.0085, 0.0085, 1, 18), -0.5);
+    add(this.end, new T.SphereGeometry(0.0165, 24, 16), -0.0935).scale.y = 0.8;
+    // the sleeve is as wide as the cord that goes into it
+    const pr = [
+      [0, -0.104],
+      [0.5, -0.105],
+      [0.86, -0.112],
+      [1.02, -0.122],
+      [1.1, -0.13],
+      [1.1, -0.138],
+      [1.02, -0.143],
+      [1.03, -0.19],
+      [1.13, -0.195],
+      [1.13, -0.206],
+      [1.04, -0.211],
+      [0.8, -0.211],
+    ]
+      .map(([x, y]) => new T.Vector2(x, y))
+      .reverse();
+    this.sleeve = add(this.end, new T.LatheGeometry(pr, 40), 0);
+    const band = add(this.end, new T.CylinderGeometry(1.045, 1.045, 0.007, 40, 1, true), -0.166, dark);
+    this.cuffs = [this.sleeve, band];
+    this.girth = 0.03;
+    this.hook = 0.2;
     this.sat = 0;
-    this.long = 0.75;
+    this.long = 0;
     this.hang = new T.Vector3(0.95, -0.3, 0);
     this.pull = new T.Vector3(0, -1, 0);
-    this.ends = [this.pivot.clone(), pl(1127, 512, HALF), pl(1083, 446, SIT)];
+    this.ends = [this.pivot.clone(), pl(1128, 492, HALF), pl(1082, 419, SIT)];
+    this.now = this.ends.map((v) => v.clone());
     // silhouette the cord may not cross, in the picture plane: [x, y, radius]
     this.sil = R.sil;
+  }
+  // k: how far the clip is pulled out. Only its stem gets longer. The sleeve follows the width of the cord.
+  clip(k) {
+    const d = this.hook * (k - 1);
+    this.stem.position.y = -0.086;
+    this.stem.scale.set(1, 0.02 + d, 1);
+    this.end.position.y = -d;
+    for (const m of this.cuffs) m.scale.set(this.girth, 1, this.girth);
+  }
+  // the cord leaves the sleeve straight and only then begins to bend
+  straighten(line, B, dir, s) {
+    const n = line.length;
+    let all = 0;
+    for (let i = 1; i < n; i++) all += line[i].distanceTo(line[i - 1]);
+    // a short cord has more than enough length: small folds in it are eased out
+    const k = 0.5 * Math.min(1, Math.max(0, (3.4 * s - all) / (1.4 * s)));
+    for (let q = 0; k > 0 && q < 60; q++)
+      for (let i = n >> 1; i < n - 1; i++) {
+        const a = line[i - 1],
+          b = line[i + 1],
+          c = line[i],
+          e = k * Math.min(1, (i - (n >> 1) + 1) / 8);
+        c.x += ((a.x + b.x) / 2 - c.x) * e;
+        c.y += ((a.y + b.y) / 2 - c.y) * e;
+        c.z += ((a.z + b.z) / 2 - c.z) * e;
+      }
+    all = 0;
+    for (let i = 1; i < n; i++) all += line[i].distanceTo(line[i - 1]);
+    // the last stretch is one curve: it takes over the course of the cord at P and arrives at B along the sleeve
+    const reach = Math.min(0.55 * s, all * 0.42);
+    let i = n - 1,
+      d = 0,
+      l = 0;
+    while (i > 4 && d + (l = line[i].distanceTo(line[i - 1])) < reach) {
+      d += l;
+      i--;
+    }
+    const f = (reach - d) / (l || 1),
+      P = line[i].clone().lerp(line[i - 1], f),
+      T0 = line[i]
+        .clone()
+        .sub(line[Math.max(0, i - 4)])
+        .normalize(),
+      h = P.distanceTo(B) * 1.05,
+      m = n - i;
+    for (let j = 0; j < m; j++) {
+      const u = (j + f) / (m - 1 + f),
+        v = u * u,
+        w = v * u,
+        a = 2 * w - 3 * v + 1,
+        b = (w - 2 * v + u) * h,
+        c = 3 * v - 2 * w,
+        e = (v - w) * h,
+        q = line[i + j];
+      q.set(
+        a * P.x + b * T0.x + c * B.x + e * dir.x,
+        a * P.y + b * T0.y + c * B.y + e * dir.y,
+        a * P.z + b * T0.z + c * B.z + e * dir.z
+      );
+    }
+    return line;
   }
   // rest 0..1: flying, then the half closed wings, then at rest. The next picture covers the last one before that one goes, so nothing shines through.
   pose({ rest = 0, ...o }) {
@@ -249,21 +372,48 @@ export class Bird {
         x = Math.min(1, Math.max(0, x));
         return x * x * (3 - 2 * x);
       },
-      a = g(0.01, 0.09),
-      b = g(0.42, 0.62),
+      a = g(0.07, 0.13),
+      b = g(0.48, 0.57),
       u = this.u;
     u.uFly.value = 1 - s(a * 2 - 1);
     u.uHalf.value = s(a * 2) * (1 - s(b * 2 - 1));
     u.uSit.value = s(b * 2);
-    u.uClose.value = -0.42 + 0.95 * s(g(0.02, 0.6));
+    u.uClose.value = -0.24 + 1.06 * s(g(0.08, 0.56));
     for (const m of this.fly) m.visible = u.uFly.value > 0;
     this.half.visible = u.uHalf.value > 0;
     this.seat.visible = u.uSit.value > 0;
-    const w = s(g(0, 0.36));
-    this.pivot.lerpVectors(this.ends[0], this.ends[1], w).lerp(this.ends[2], s(b));
+    const w = s(g(0, 0.36)),
+      k1 = s(g(0, 0.2)),
+      k2 = s(g(0.36, 0.69)),
+      mx = (j) => EYE[0][j] + (EYE[1][j] - EYE[0][j]) * k1 + (EYE[2][j] - EYE[1][j]) * k2,
+      an = mx(0),
+      ln = mx(1);
+    for (const m of this.fly) warp(m, 0, an, ln);
+    if (rest) {
+      warp(this.near, 0, an, ln, SHOULDER, 1 - 0.36 * s(g(0, 0.1)), 0.24 * s(g(0, 0.1)));
+      warp(this.far, 0, an, ln, FARROOT, 1 - 0.75 * s(g(0, 0.08)));
+    }
+    warp(this.half, 1, an, ln);
+    warp(this.seat, 2, an, ln);
+    const e = [this.body, this.half, this.seat].map((m, i) => {
+      m.updateMatrix();
+      return this.now[i].copy(this.ends[i]).applyMatrix4(m.matrix);
+    });
+    this.pivot.lerpVectors(e[0], e[1], s(g(0.03, 0.17))).lerp(e[2], s(g(0.44, 0.6)));
+    {
+      const q = 1 - s(a),
+        m = 0.67 * u.uBreath.value * q;
+      this.pivot.y -= m * 0.02;
+      this.pivot.z += m * 0.05;
+    }
     this.swivel.position.copy(this.pivot);
+    this.ring.position.copy(this.pivot);
+    this.ring.rotation.z = 1.66 + 0.45 * s(a);
+    this.ring.scale.setScalar(
+      (1 + 0.09 * s(a) + 0.09 * s(b)) * (k1 && !k2 ? ln / EYE[a > 0.5 ? 1 : 0][1] : 1)
+    );
+    this.clip(1);
     this.sat = w;
-    this.long = 0.75 * (1 - this.sat);
-    this.hang.set(0.95, -0.3, 0).lerp(tmpH, w);
+    this.hang.set(0.35, -0.94, 0);
   }
 }

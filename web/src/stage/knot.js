@@ -25,6 +25,7 @@ export class Knot {
       m.renderOrder = 5;
       m.frustumCulled = false;
       m.castShadow = false;
+      m.material.transparent = true;
     }
     this.key = '';
     this.q = new T.Quaternion();

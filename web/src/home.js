@@ -338,6 +338,7 @@ function start() {
     proofR = 0,
     proofT = 0,
     barB = 0,
+    handsT = 0,
     fit = 1,
     hh = 10 * Math.tan(T.MathUtils.degToRad(15));
   const secs = $$('section'),
@@ -389,6 +390,7 @@ function start() {
     }
     mid = secs.map((s) => s.offsetTop + s.offsetHeight / 2 - H / 2);
     // on a phone the hand and the falcon share the room between the top bar and the headline: as big as fits, wings up
+    handsT = $('.hands').getBoundingClientRect().top + scrollY;
     barB = hh * (1 - (2 * ($('.top').getBoundingClientRect().bottom + scrollY)) / H);
     fit = mob ? Math.max(0.6, Math.min(1, (barB - (above(0, 0) + 0.46) - 0.13) / (1.09 + REACH * 0.62))) : 1;
   }
@@ -523,7 +525,8 @@ function start() {
       : Math.min(-hh * 0.74, actB - 1.2 * glove.scale.x - 0.22) + (y / H) * hh * 2;
   const postY = (y) => {
     const d = ((y - mid[1]) / H) * hh * 2;
-    return (mob ? hh * 0.4 : hh * 0.02) + (d < 0 ? d * 1.3 : d);
+    const p = (mob ? hh * 0.4 : hh * 0.02) + (d < 0 ? d * 1.3 : d);
+    return mob ? Math.max(p, above(1, y) + Math.min(0.62, hw / 2.4) + 0.1) : p;
   };
   const when = (f, v) => {
     let a = -3 * H,
@@ -601,9 +604,10 @@ function start() {
       y3 = when((q) => handY(q, 1) + roff, -hh - 0.3),
       y4 = when((q) => handY(q, 1) + roff, top),
       end = document.documentElement.scrollHeight - H;
-    if (y != lastY) early = y < lastY ? 0.45 * H : 0;
+    if (y != lastY) early = y < lastY ? 0.45 * H : 0; // on a phone, going up, the cord leaves the post only when the words below the post are off the screen
+    const back0 = Math.max(y0, cardB) + early;
     let to =
-      y < Math.max(y0, cardB) + early
+      y < (mob && early > 0 ? Math.min(back0, Math.max(y0, cardB, tops[1] - H)) : back0)
         ? 0
         : y < y2 + early * 0.7
         ? 1
@@ -790,7 +794,8 @@ function start() {
       if (fw) tmp.lerp(A1.copy(bird.hang), ss(fw)).normalize();
       bird.pull.lerp(tmp, first || rope.fresh || calm ? 1 : 1 - Math.exp(-dt * 7)).normalize();
       B0.copy(bird.pivot).addScaledVector(bird.pull, bird.hook * (1 + bird.long * fw));
-      bird.swivel.scale.y = 1 + bird.long * fw;
+      bird.girth = cord.rad / cur.s;
+      bird.clip(1 + bird.long * fw);
       G.localToWorld(B0);
       tmp.copy(bird.pull).negate();
       bird.swivel.quaternion.setFromUnitVectors(UP, tmp);
@@ -961,7 +966,16 @@ function start() {
         const n = ss(1 - Math.abs(Math.min(st, 2) - 1));
         cord.rad = mob ? lerp(0.021, 0.0135, n) : lerp(0.03, 0.0175, n);
       }
-      cord.set(rope.r);
+      tmp.copy(bird.pivot);
+      G.localToWorld(tmp);
+      cord.set(
+        bird.straighten(
+          rope.r.map((q) => q.clone()),
+          B0,
+          tmp.subVectors(B0, tmp).normalize(),
+          cur.s
+        )
+      );
       A1.copy(RING).applyMatrix4(glove.matrixWorld);
       p1.set(0.05, 0.17, 0.03).applyMatrix4(rg.matrixWorld);
       // the knots: one on the ring of the glove, one on the neck of the post
@@ -987,8 +1001,12 @@ function start() {
     cl0 += (shut - cl0) * (calm ? 1 : 1 - Math.exp(-dt * 5));
     cl.visible = Math.abs(at - 2) < 0.95;
     if (cl.visible) {
-      cl.position.set(mob ? 0 : hw * 0.08, pg(2) - hh * 0.02, 1);
       const cs = mob ? Math.min(0.5, hw / 2.75) : Math.min(1.12, hw / 3.6);
+      cl.position.set(
+        mob ? 0 : hw * 0.08,
+        mob ? Math.max(pg(2) - hh * 0.02, hh * (1 - (2 * (handsT - y)) / H) + 0.42 * cs) : pg(2) - hh * 0.02,
+        1
+      );
       cl.scale.setScalar(cs);
       cl.rotation.set(Math.sin(t * 0.6) * 0.1 + my * 0.25, mx * 0.35 + Math.sin(t * 0.5) * 0.1, 0);
       hands.forEach((g, j) => {

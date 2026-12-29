@@ -834,3 +834,8 @@ table,
     padding: 9px 26px;
   }
 }
+@media (max-width: 820px) {
+  .cord {
+    gap: 76px;
+  }
+}
