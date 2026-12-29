@@ -331,7 +331,7 @@ export class Bird {
     all = 0;
     for (let i = 1; i < n; i++) all += line[i].distanceTo(line[i - 1]);
     // the last stretch is one curve: it takes over the course of the cord at P and arrives at B along the sleeve
-    const reach = Math.min(0.55 * s, all * 0.42);
+    const reach = Math.min(1.35 * s, Math.max(all * 0.24, Math.min(0.55 * s, all * 0.42)));
     let i = n - 1,
       d = 0,
       l = 0;

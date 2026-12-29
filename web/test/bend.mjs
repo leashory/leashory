@@ -25,6 +25,8 @@ const pic = async (n) => {
     }
 };
 if (out) fs.mkdirSync(out, { recursive: true });
+await B.ev(`L.rope.fresh=1;step(120,'just opened')`);
+await pic('open');
 for (const v of [0, 50, 100]) {
   await B.ev(
     `const r=document.querySelector('#len');r.value=${v};r.dispatchEvent(new Event('input',{bubbles:true}));step(150);step(500,'hero, length ${v}')`
@@ -53,7 +55,7 @@ await pic('last');
 const r = await B.ev('return worst');
 let bad = 0;
 for (const [k, o] of Object.entries(r)) {
-  const f = o.gap > 0.002 || o.tightest < 0.85;
+  const f = o.gap > 0.002 || o.tightest < (/hero|open/.test(k) ? (w < 700 ? 1.7 : 6) : 0.85);
   bad += f;
   if (f) console.log(await B.ev(`return window.bad?.['${k}']`));
   console.log(

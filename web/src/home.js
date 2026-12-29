@@ -339,6 +339,7 @@ function start() {
     proofT = 0,
     barB = 0,
     handsT = 0,
+    railR = -9,
     fit = 1,
     hh = 10 * Math.tan(T.MathUtils.degToRad(15));
   const secs = $$('section'),
@@ -359,6 +360,7 @@ function start() {
       const b = g.getBoundingClientRect(),
         wx = (x) => ((x / W) * 2 - 1) * hw,
         rl = $('.rail').offsetWidth;
+      railR = mob ? -9 : wx(rl);
       textR = wx(b.right);
       textL = wx(b.left);
       backL = wx($('.back h2').getBoundingClientRect().left);
@@ -642,7 +644,10 @@ function start() {
     if (i == 3) p = lerp(p, ss((fr - 0.52) / 0.48), ss(ld * 2));
     else if (i == 2) p = lerp(p, 1, ss(ld * 1.5));
     glove.position.set(
-      -hw + 1.1 * gs - (hand ? 0.06 : 0),
+      Math.max(
+        -hw + 1.1 * gs - (hand ? 0.06 : 0),
+        railR + (hand ? 0.62 : 0.36) * gs
+      ) /* the knot stays clear of the menu */,
       keepOut(
         handY(y, hand) + roff,
         st < 1 || st > 2 ? top : low - 0.35 - (ld > 0.5 ? 0.6 * gs : 0),
@@ -885,14 +890,17 @@ function start() {
         c.push(B0);
       } else {
         const e = ss(ld),
+          wide = ss(
+            (dx / Math.max(0.1, Math.abs(dy)) - 0.35) / 0.45
+          ) /* little room beside the hand: one bow, without the dip */,
           far = mob
             ? [P(-0.2, 0.2), P(-0.3, 0.5), P(-0.12, 0.78), P(0.35, 0.8), P(0.78, 0.7)]
             : [
                 V(gut, A0.y + dy * 0.24),
                 V(gut, A0.y + dy * 0.52),
-                P(0.12, 0.76),
-                P(0.42, 0.74),
-                P(0.8, 0.66),
+                P(0.12, lerp(0.7, 0.76, wide)),
+                P(0.42, lerp(0.78, 0.74, wide)),
+                P(0.8, lerp(0.84, 0.66, wide)),
               ],
           w = gs,
           ex = B0.x - A0.x,

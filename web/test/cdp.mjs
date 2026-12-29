@@ -24,23 +24,40 @@ export async function browser({
   mobile = false,
   args = [],
 } = {}) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'leash-')),
-    p = spawn(
-      BIN,
-      [
-        '--headless=new',
-        ...(CI ? ['--no-sandbox', '--disable-3d-apis'] : []),
-        '--remote-debugging-port=0',
-        '--user-data-dir=' + dir,
-        '--no-first-run',
-        '--mute-audio',
-        ...args,
-        'about:blank',
-      ],
-      { stdio: 'ignore' }
-    );
-  const f = path.join(dir, 'DevToolsActivePort');
-  for (let i = 0; i < 100 && !fs.existsSync(f); i++) await wait(100);
+  const start = () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'leash-'));
+    return {
+      dir,
+      f: path.join(dir, 'DevToolsActivePort'),
+      p: spawn(
+        BIN,
+        [
+          '--headless=new',
+          ...(CI ? ['--no-sandbox', '--disable-3d-apis'] : []),
+          '--remote-debugging-port=0',
+          '--user-data-dir=' + dir,
+          '--no-first-run',
+          '--mute-audio',
+          ...args,
+          'about:blank',
+        ],
+        { stdio: 'ignore' }
+      ),
+    };
+  };
+  // a busy build server can be slow to start a browser: wait up to 20 seconds, then try once more
+  let s0 = start();
+  for (let k = 0; k < 2; k++) {
+    for (let i = 0; i < 200 && !fs.existsSync(s0.f); i++) await wait(100);
+    if (fs.existsSync(s0.f)) break;
+    s0.p.kill();
+    if (k) {
+      if (CI) console.log('::error::The browser did not start');
+      throw new Error('The browser did not start');
+    }
+    s0 = start();
+  }
+  const { dir, f, p } = s0;
   await wait(100);
   const port = fs.readFileSync(f, 'utf8').split('\n')[0],
     t = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((x) => x.type === 'page'),
